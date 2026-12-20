@@ -608,7 +608,7 @@ let P,lvl,li=0,enemies=[],parts=[],floats=[],projs=[],eprojs=[],msg='',msgT=0,ca
 let saveState='Đang khởi tạo',saveFailed=false;
 const KEYS=['invasion38','islandBoss37','respawn36','fusion','shards','activeSS','manuals','instant','blinkUntil','souls','ssTime','ssRest','voyage','north','hunt','meat','extraGear','stones','superKnown','superCD','family','power','gold','gems','beans','items','eq','al','sk','q','flags','hasBook','books','kills','tree','tb','mk','mkCd','wb','army','balls','armyCd','li','charms','buffs','riceBuff','karin','piccolo','superWater','capsules','radars','dragonRadarUntil','adminBoostV1','buff500v39','ver'];
 function fresh(){return{invasion38:{map:'',step:0,due:0,won:false},islandBoss37:{},respawn36:{},fusion:{books:0,known:false,end:0,ready:0},shards:[0,0,0,0,0],activeSS:0,manuals:0,instant:false,blinkUntil:0,souls:0,ssTime:0,ssRest:0,voyage:{vip:false},north:{wins:0,orb:0,rest:0,nextFight:0},hunt:{step:0,due:0,hp:0},meat:0,extraGear:{},stones:0,superKnown:false,superCD:0,family:{pearl:0,child:null,share:0,shareDigit:0,misses:0,fraction:0},power:CFG.POW0,gold:0,gems:0,beans:[],items:[],eq:{ao:null,quan:null,gang:null,giay:null,nhan:null,acc:null,train:null,mount:null,ct:null},al:{hp:0,ki:0,atk:0},
- sk:{punch:1,kame:0,monkey:0,kai:0,ss:0},q:{i:0,st:'new',c:[]},flags:{shop:false,spar:false,boss:false,monkey:false},hasBook:false,books:[],kills:0,tree:{lv:1,stock:1,readyAt:0,cooldownAt:0,upAt:0},tb:{acc:0,buff:0,tier:1,reserve:0},charms:{wisdom:0,defense:0,attack:0,disciple:0},buffs:{wisdom:0,defense:0,attack:0,disciple:0},riceBuff:0,karin:{assassin:0,catWin:0,learned:0,beans:0,stock:2,regrowAt:0,nextEatAt:0},adminBoostV1:false,buff500v39:false,mk:0,mkCd:0,piccolo:{tampori:0,drum:0,defeated:0},superWater:0,capsules:0,radars:0,dragonRadarUntil:0,wb:{dog:{cd:45,map:null},fox:{cd:45,map:null},cat:{cd:45,map:null}},army:{},balls:[],armyCd:0,li:VIL,ver:6}}
+ sk:{punch:1,kame:0,monkey:0,kai:0,ss:0},q:{i:0,st:'new',c:[]},flags:{shop:false,spar:false,boss:false,monkey:false},hasBook:false,books:[],kills:0,tree:{lv:1,stock:1,readyAt:0,cooldownAt:0,upAt:0},tb:{acc:0,buff:0,tier:1,reserve:0},charms:{wisdom:0,defense:0,attack:0,disciple:0,double1:0,double8:0,quad1:0,quad8:0},buffs:{wisdom:0,defense:0,attack:0,disciple:0,double1:0,double8:0,quad1:0,quad8:0},riceBuff:0,karin:{assassin:0,catWin:0,learned:0,beans:0,stock:2,regrowAt:0,nextEatAt:0},adminBoostV1:false,buff500v39:false,mk:0,mkCd:0,piccolo:{tampori:0,drum:0,defeated:0},superWater:0,capsules:0,radars:0,dragonRadarUntil:0,wb:{dog:{cd:45,map:null},fox:{cd:45,map:null},cat:{cd:45,map:null}},army:{},balls:[],armyCd:0,li:VIL,ver:6}}
 // 19.43. Chỉ phiên sở hữu khóa và còn đúng bản gốc mới được ghi.
 const disk42={active:false,owner:false,base:null,token:Date.now()+'-'+Math.random(),
  lease:CFG.SAVE+'.lease42',old:CFG.SAVE+'.before42',prev:CFG.SAVE+'.previous42',undo:CFG.SAVE+'.undo42'};
@@ -881,7 +881,7 @@ function init(){const s=load(),d=fresh();
  d.tb.reserve=Math.max(0,Math.min(d.tb.tier===2?5400:10800,+d.tb.reserve||0));
  const cap=d.tb.tier===2?10800:5400;
  d.tb.acc=Math.max(0,Math.min(cap,+d.tb.acc||0));d.tb.buff=Math.max(0,Math.min(cap,+d.tb.buff||0));
- d.tree.lv=Math.max(1,Math.min(TREE.length,d.tree.lv|0||1));d.tree.stock=Math.max(0,Math.min(TREE[d.tree.lv-1].beans,d.tree.stock|0));d.tree.cooldownAt=Math.max(0,+d.tree.cooldownAt||0);d.tree.readyAt=Math.max(0,+d.tree.readyAt||0);d.charms=d.charms||{wisdom:0,defense:0,attack:0,disciple:0};d.buffs=d.buffs||{wisdom:0,defense:0,attack:0,disciple:0};for(const k of ['wisdom','defense','attack','disciple']){d.charms[k]=Math.max(0,d.charms[k]|0);d.buffs[k]=Math.max(0,+d.buffs[k]||0)}d.riceBuff=Math.max(0,+d.riceBuff||0);d.karin=d.karin||{assassin:0,catWin:0,learned:0,beans:0,stock:2,regrowAt:0,nextEatAt:0};d.karin.assassin=d.karin.assassin?1:0;d.karin.catWin=d.karin.catWin?1:0;d.karin.learned=d.karin.learned?1:0;const held=Math.max(0,Math.min(99,d.karin.beans|0));
+ d.tree.lv=Math.max(1,Math.min(TREE.length,d.tree.lv|0||1));d.tree.stock=Math.max(0,Math.min(TREE[d.tree.lv-1].beans,d.tree.stock|0));d.tree.cooldownAt=Math.max(0,+d.tree.cooldownAt||0);d.tree.readyAt=Math.max(0,+d.tree.readyAt||0);d.charms=d.charms||{wisdom:0,defense:0,attack:0,disciple:0,double1:0,double8:0,quad1:0,quad8:0};d.buffs=d.buffs||{wisdom:0,defense:0,attack:0,disciple:0,double1:0,double8:0,quad1:0,quad8:0};for(const k of ['wisdom','defense','attack','disciple','double1','double8','quad1','quad8']){d.charms[k]=Math.max(0,d.charms[k]|0);d.buffs[k]=Math.max(0,+d.buffs[k]||0)}d.riceBuff=Math.max(0,+d.riceBuff||0);d.karin=d.karin||{assassin:0,catWin:0,learned:0,beans:0,stock:2,regrowAt:0,nextEatAt:0};d.karin.assassin=d.karin.assassin?1:0;d.karin.catWin=d.karin.catWin?1:0;d.karin.learned=d.karin.learned?1:0;const held=Math.max(0,Math.min(99,d.karin.beans|0));
  d.karin.beans=Math.min(CFG.KARIN_LIMIT,held);
  d.karin.legacy=Math.min(89,Math.max(0,d.karin.legacy|0)+held-d.karin.beans);d.karin.stock=Math.max(0,Math.min(2,d.karin.stock|0));d.karin.regrowAt=Math.max(0,+d.karin.regrowAt||0);d.karin.nextEatAt=Math.max(0,+d.karin.nextEatAt||0);
  d.q.i=Math.max(0,d.q.i|0);if(!['new','active','ready'].includes(d.q.st))d.q.st='new';
@@ -1479,8 +1479,18 @@ function eat(withMeat=false){if(withMeat===true&&!P.meat)return say('Đã hết 
  else say((shared?'Hai bố con ăn cơm, mỗi người hồi ':'Ăn cơm nắm, hồi ')+h+' HP/KI');popup(P.x,P.y-20,'+'+h+' HP/Ki','#06d6a0');save()}
 /* 4.6. Bùa, mua bán, điểm cộng và trang bị */
 const discipleBuff=e=>!!(e&&kid()&&buffOn('disciple')&&!isBoss(e));
-function useCharm(k){if(k==='disciple'&&!kid())return say('Cần có con để dùng Bùa Đệ Tử');if(!P.charms[k])return say('Bạn không có bùa này');if(buffOn(k))return say('Bùa này vẫn còn hiệu lực, không thể cộng dồn');P.charms[k]--;P.buffs[k]=Date.now()+600000;say('Đã kích hoạt '+charmName(k)+' trong 10 phút');save()}
-const charmName=k=>({wisdom:'Bùa Trí Tuệ',defense:'Bùa Giảm Sát Thương',attack:'Bùa Tăng Tấn Công',disciple:'Bùa Đệ Tử'}[k]||'Bùa');
+const smPrices={double1:100,double8:650,quad1:300,quad8:2000};
+const smFactor=k=>k.startsWith('double')?2:4,smQuest=k=>smFactor(k)===2?17:24;
+const activeSM=()=>Object.keys(smPrices).find(buffOn);
+function useCharm(k){
+ if(smPrices[k]){
+  if(P.q.i<smQuest(k)||!P.charms[k])return say('Cần hoàn thành NV'+smQuest(k)+' và có bùa trong túi');
+  if(activeSM())return say(charmName(activeSM())+' vẫn còn hiệu lực');
+  P.charms[k]--;P.buffs[k]=Date.now()+(k.endsWith('1')?1:8)*3600000;
+  say('Đã kích hoạt '+charmName(k));save();return
+ }
+ if(k==='disciple'&&!kid())return say('Cần có con để dùng Bùa Đệ Tử');if(!P.charms[k])return say('Bạn không có bùa này');if(buffOn(k))return say('Bùa này vẫn còn hiệu lực, không thể cộng dồn');P.charms[k]--;P.buffs[k]=Date.now()+600000;say('Đã kích hoạt '+charmName(k)+' trong 10 phút');save()}
+const charmName=k=>({double1:'Bùa x2 SM · 1 giờ',double8:'Bùa x2 SM · 8 giờ',quad1:'Bùa x4 SM · 1 giờ',quad8:'Bùa x4 SM · 8 giờ',wisdom:'Bùa Trí Tuệ',defense:'Bùa Giảm Sát Thương',attack:'Bùa Tăng Tấn Công',disciple:'Bùa Đệ Tử'}[k]||'Bùa');
 let capsulePage=0;
 function buyBulmaItem(kind,qty){const cost=kind==='capsule'?5:30,total=cost*qty;if(P.gems<total)return say('Không đủ ngọc! Cần '+total+' ngọc');P.gems-=total;if(kind==='capsule')P.capsules+=qty;else P.radars+=qty;say('Đã mua '+(kind==='capsule'?'Capsule bay x'+qty:'Máy dò Ngọc Rồng x'+qty));save()}
 function useDragonRadar(){if(P.radars<=0)return say('Bạn không có Máy dò Ngọc Rồng');P.radars--;P.dragonRadarUntil=Date.now()+20*60*1000;ui=null;say('Đã bật Máy dò Ngọc Rồng Trái Đất trong 20 phút!');save()}
@@ -1491,7 +1501,7 @@ function drawBulmaShop(){panel('Cửa hàng Bulma');T('Ngọc hiện có: '+P.ge
  const rows=[['Capsule bay','Dùng một lần để dịch chuyển nhanh đến bản đồ đã mở. Có thể mua và cộng dồn.','capsule'],['Máy dò Ngọc Rồng Trái Đất','Kích hoạt 20 phút; mỗi quái bị hạ có 1% cơ hội rơi ngẫu nhiên Ngọc Rồng 1–7 sao.','radar']];
  rows.forEach(([name,desc,kind],i)=>{const y=112+i*112;g.fillStyle='#1b2548';g.fillRect(78,y,640,92);T(name,94,y+25,'#fff','bold 16px "Segoe UI", Arial, "DejaVu Sans", sans-serif');T(desc,94,y+48,'#b9c9ed','12px "Segoe UI", Arial, "DejaVu Sans", sans-serif');T(kind==='capsule'?'Đang có: '+P.capsules:'Đang có: '+P.radars,94,y+72,'#9fb0ff','12px "Segoe UI", Arial, "DejaVu Sans", sans-serif');btn(470,y+54,72,30,kind==='capsule'?'5 ngọc':'30 ngọc',()=>buyBulmaItem(kind,1),'#7a2b6a');btn(550,y+54,72,30,'x5',()=>buyBulmaItem(kind,5),'#7a2b6a')});}
 function drawCapsuleMap(){journal.world()}
-function buyCharm(k){if(k==='disciple'&&!kid())return say('Bùa Đệ Tử chỉ bán khi có con');const cost={wisdom:8,defense:10,attack:10,disciple:20}[k];if(!Number.isFinite(cost))return;if(P.gems<cost)return say('Không đủ ngọc! Cần '+cost+' ngọc');P.gems-=cost;P.charms[k]=(P.charms[k]||0)+1;say('Đã mua '+charmName(k));save()}
+function buyCharm(k){if(smPrices[k]&&P.q.i<smQuest(k))return say('Cần trả nhiệm vụ '+smQuest(k));if(k==='disciple'&&!kid())return say('Bùa Đệ Tử chỉ bán khi có con');const cost={wisdom:8,defense:10,attack:10,disciple:20,...smPrices}[k];if(!Number.isFinite(cost))return;if(P.gems<cost)return say('Không đủ ngọc! Cần '+cost+' ngọc');P.gems-=cost;P.charms[k]=(P.charms[k]||0)+1;say('Đã mua '+charmName(k));save()}
 function charmShop(){ui='charms'}
 function useSuperWater(){if(P.superWater<=0)return say('Bạn không có Siêu Thánh Thủy');P.superWater--;ui=null;if(Math.random()<.5){const gain=25000;P.power+=gain;popup(P.x+P.w/2,P.y-30,'+'+gain+' SỨC MẠNH','#ffe66d');say('Siêu Thánh Thủy thành công! Sức mạnh tăng '+gain+'!')}else{P.hp=0;say('Siêu Thánh Thủy thất bại! Sinh lực cạn kiệt!')}save()}
 function buy(id){const it=ITEMS[id];if(it.cosmic&&!cosmicOpen())return say('Hãy thắng Bắc Kaio trước.');if(P.items.includes(id))return say('Đã có món này');if(P.power<it.req)return say('Cần '+it.req+' sức mạnh');if(P.gold<it.price)return say('Không đủ vàng!');
@@ -5312,6 +5322,7 @@ const relic=relic29();
   add('water','water','Siêu Thánh Thủy',P.superWater,'50% tăng 25.000 sức mạnh, 50% tử vong.',()=>dlg={who:'Siêu Thánh Thủy',text:'Uống nước này có 50% khả năng tử vong. Bạn vẫn muốn uống?',btns:[{t:'Uống',fn:useSuperWater},{t:'Để sau',fn:()=>{}}]},'Uống',purple);
   add('capsule','capsule','Capsule bay',P.capsules,lvl.beyond?'Capsule bị khóa. '+beyondReturn():'Chọn một điểm hợp lệ trên bản đồ. Mỗi chuyến dùng 1 Capsule.',openCapsuleMap,lvl.beyond?'Capsule bị khóa':'Mở bản đồ');
   add('radar','radar','Máy dò Ngọc Rồng',P.radars,'Tìm Ngọc Rồng trong 20 phút khi đánh quái.',useDragonRadar);
+  for(const k of Object.keys(smPrices))if(P.charms[k])add(k,'wisdom',charmName(k),P.charms[k],'Nhân '+smFactor(k)+' SM quái thường cho bố và con. Phần bố hưởng nhân tiếp x'+smFactor(k)+'. Không dùng chung các bùa x2 và x4. Thời gian vẫn trôi khi thoát game.',()=>useCharm(k),'Dùng bùa',gold);
   if(kid())add('disciple','disciple',charmName('disciple'),P.charms.disciple,'Trong 10 phút, con nhận thêm 30% SM, gây thêm 20% và chịu ít hơn 20% sát thương khi đánh quái thường. Không áp dụng với Boss.',()=>useCharm('disciple'),'Dùng bùa',purple);
   for(const [id,desc,c] of [['wisdom','Bố nhận thêm 20% SM từ quái và phần con chia. Cộng với % SM từ mọi trang bị của bố.',gold],['attack','Tăng 20% sát thương lên quái.',red],['defense','Tăng 20 điểm % giảm sát thương từ quái.',teal]]){
    add(id,id,charmName(id),P.charms[id],desc+' Có hiệu lực 10 phút, không áp dụng với boss.',()=>useCharm(id),'Dùng bùa',c)
@@ -5479,7 +5490,7 @@ const relic=relic29();
   const list=[];
   if(P.dragonRadarUntil>Date.now())list.push(['radar','Máy dò',(P.dragonRadarUntil-Date.now())/1000,teal]);
   if(P.riceBuff>Date.now())list.push(['rice','Cơm '+Math.floor(P.riceRest||0)+'/30',(P.riceBuff-Date.now())/1000,gold]);
-  for(const [k,n,c] of [['wisdom','Trí tuệ',gold],['defense','Thủ',teal],['attack','Công',red],['disciple','Đệ tử',purple]])if(buffOn(k)&&(k!=='disciple'||kid()))list.push([k,n,buffLeft(k),c]);
+  for(const [k,n,c] of [['wisdom','Trí tuệ',gold],['defense','Thủ',teal],['attack','Công',red],['disciple','Đệ tử',purple],['double1','SM x2',gold],['double8','SM x2',gold],['quad1','SM x4',gold],['quad8','SM x4',gold]])if(buffOn(k)&&(k!=='disciple'||kid()))list.push([k,n,buffLeft(k),c]);
   list.forEach(([k,n,t,c],i)=>{
    let x=790-114*(i%3+1),y=105+Math.floor(i/3)*26;
    box(x,y,110,23,'#08172aea',6);symbol(k,x+12,y+11,17,c);tx(n,x+24,y+15,10,white,'left',44);tx(fmt(Math.max(0,t)),x+105,y+15,10,c,right,36)
@@ -5748,7 +5759,8 @@ function drawShop(){panel('Cửa hàng Ông 7');T('Vàng: '+P.gold+'   Sức m�
  if(pages>1){btn(76,352,60,28,'◀',()=>{shopPage=Math.max(0,shopPage-1)});T((shopPage+1)+'/'+pages,170,371,'#fff','13px "Segoe UI", Arial, "DejaVu Sans", sans-serif','center');btn(200,352,60,28,'▶',()=>{shopPage=Math.min(pages-1,shopPage+1)})}}
 function drawCharmShop(){panel('Cửa hàng bùa – Bà Hạt Mít');T('Ngọc hiện có: '+P.gems,470,64,'#ff9be6','bold 14px "Segoe UI", Arial, "DejaVu Sans", sans-serif');const rows=[['wisdom',8,'+20% SM từ quái và phần con chia, cộng với trang bị'],['defense',10,'Giảm 20% sát thương từ quái/lính'],['attack',10,'+20% sức đánh lên quái/lính']];
  if(kid())rows.push(['disciple',20,'Con đánh quái thường: +30% SM, +20% sát thương, −20% ST nhận']);
- rows.forEach(([k,cost,desc],i)=>{const y=89+i*80;g.fillStyle='#211d3c';g.fillRect(82,y,630,68);T(charmName(k),98,y+22,'#fff','bold 15px "Segoe UI", Arial, "DejaVu Sans", sans-serif');T(desc+' · 10 phút',98,y+43,'#cbb8f2','12px "Segoe UI", Arial, "DejaVu Sans", sans-serif');T('Đang có: '+(P.charms[k]||0),98,y+60,'#9fb0ff','11px "Segoe UI", Arial, "DejaVu Sans", sans-serif');btn(560,y+16,130,36,cost+' ngọc',()=>buyCharm(k),'#7a3f91')})}
+ for(const [k,v] of Object.entries(smPrices))if(P.q.i>=smQuest(k))rows.push([k,v,'x'+smFactor(k)+' SM quái thường cho bố và con. Phần bố hưởng nhân tiếp x'+smFactor(k)+'']);
+ rows.forEach(([k,cost,desc],i)=>{const y=82+i*41;g.fillStyle='#211d3c';g.fillRect(82,y,630,39);T(charmName(k),98,y+16,'#fff','bold 15px "Segoe UI", Arial, "DejaVu Sans", sans-serif');T(desc+(smPrices[k]?'':' · 10 phút'),98,y+32,'#cbb8f2','12px "Segoe UI", Arial, "DejaVu Sans", sans-serif');T('Đang có: '+(P.charms[k]||0),400,y+16,'#9fb0ff','11px "Segoe UI", Arial, "DejaVu Sans", sans-serif');btn(560,y+3,130,33,cost+' ngọc',()=>buyCharm(k),'#7a3f91')})}
  function drawGShop(){const V=VEND[gvend],per=6,pages=Math.max(1,Math.ceil(V.items.length/per));gPage=Math.min(gPage,pages-1);panel('Cửa hàng '+V.name+' (đổi bằng ngọc)');T('Ngọc: '+P.gems,420,64,'#ff9be6','bold 14px "Segoe UI", Arial, "DejaVu Sans", sans-serif');
  V.items.slice(gPage*per,gPage*per+per).forEach((id,i)=>{const B=BOOKS[id],it=ITEMS[id],y=84+i*46,cost=(B||it).gem;let st='',ok=true;
   if(B){const cur=P.sk[B.sk]|0;if(cur>=B.lv){st='Đã học';ok=false}else if(P.books.includes(id)){st='Đã mua';ok=false}else if(cur<B.lv-1){st='Cần học Lv'+(B.lv-1);ok=false}}
@@ -6192,6 +6204,7 @@ const childPts=()=>Math.max(0,Math.floor((Math.sqrt(81+4*kid().power)-9)/2)-Obje
 function limitKid(){const c=kid();if(c.eq.acc!=='duoi_khi'||c.power<500000)c.mk=0;c.hp=Math.min(c.hp,childStat('hp'));c.ki=Math.min(c.ki,childStat('ki'))}
 // Phân bổ theo lượng HP thực mất, lưu phần lẻ qua các lần hạ quái.
 function familyGain(e,last){
+ const active=activeSM(),mult=!isBoss(e)&&active?smFactor(active):1;
  const c=kid(),total=(e.fatherD||0)+(e.sonD||0),pool=e.pw||0;
  if(fused())last=false;const raw=fused()?0:c&&total?pool*(e.sonD||0)/total:c&&last?pool:0;
  let n=0,gained=0;
@@ -6200,7 +6213,7 @@ function familyGain(e,last){
   n=Math.floor(units/1e6);P.family.fraction=units%1e6;
   // Bố hưởng theo SM con thực nhận. Chỉ trừ phần gốc n khi tính SM bố tự đánh.
   gained=n+(discipleBuff(e)?Math.round(n*.30):0)+(!isBoss(e)?Math.round(n*childGear('gain')):0);
-  const was=stage13(c.power);c.power+=gained;if(last)c.kills++;
+  gained*=mult;const was=stage13(c.power);c.power+=gained;if(last)c.kills++;
   if(gained)popup(e.x,e.y-68,'Con +'+gained+' SM','#77ffcb');
   unlockChild();
   if(was<stage13(c.power)&&comp){
@@ -6215,9 +6228,9 @@ function familyGain(e,last){
  // Cộng các tỷ lệ trước khi tính phần bố hưởng. Giữ cả phần lẻ từ bản lưu cũ.
  const bonus=normal?equipGain+trainGain+(wise ? 0.20 : 0):0;
  const rate=Math.round(300000*(1+bonus));
- const f=P.family,units=100000*(f.share||0)+10000*(f.shareDigit||0)+(f.shareMicro||0)+gained*rate;
+ const f=P.family,units=100000*(f.share||0)+10000*(f.shareDigit||0)+(f.shareMicro||0)+gained*rate*mult;
  f.share=Math.floor(units%1000000/100000);f.shareDigit=Math.floor(units%100000/10000);f.shareMicro=units%10000;
- return base+Math.floor(units/1000000)+Math.round(base*equipGain)+Math.round(base*trainGain)+(wise?Math.floor(base*.2):0)
+ return Math.floor(units/1000000)+mult*(base+Math.round(base*equipGain)+Math.round(base*trainGain)+(wise?Math.floor(base*.2):0))
 }
 const styles152=['Kết hợp','Cận chiến','Đánh xa'];
 const traits152=['Bền bỉ · +12% HP','Sắc bén · +6% chí mạng','Tụ khí · +3 KI/giây'];
@@ -6954,7 +6967,7 @@ function fightPanel(){
 }
 function familyHud(){if(fused()||hidden23.has('family'))return;
  if(!kid()||dlg||ui||scene)return;
- const {box,tx,action}=journal,c=kid(),x=592,y=!hidden23.has("effects")&&(P.riceBuff>Date.now()||P.dragonRadarUntil>Date.now()||['wisdom','defense','attack','disciple'].some(buffOn))?159:106;
+ const {box,tx,action}=journal,c=kid(),x=592,y=!hidden23.has("effects")&&(P.riceBuff>Date.now()||P.dragonRadarUntil>Date.now()||['wisdom','defense','attack','disciple','double1','double8','quad1','quad8'].some(buffOn))?159:106;
  box(x,y,198,108,'#081a30ec',10,'#44617b');
  tx(c.givenName||'Con tôi',x+9,y+16,12,'#ffdc86','left',c.givenName?.length>7?100:47);if(!(c.givenName?.length>7))tx(c.trip?tripLabel(c):comp?.retreat&&c.mode!==2?'Xin cơm':styles152[c.style],x+110,y+16,10,'#7bf3d4','right',62);
  zone(x,y,113,50,()=>{ui='child';childSlot='fight';msgT=0});
