@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="vi"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Chú Bé Rồng • 19.37 – Võ Đài Liên Vũ Trụ</title>
+<title>Chú Bé Rồng • 19.47 – Sự báo thù của Fide</title>
 <meta name="claude:search" content="Chú Bé Rồng: game hành động 2D chạy trên trình duyệt, lấy cảm hứng từ Ngọc Rồng Online. Người chơi làm nhiệm vụ, đánh quái, thu thập Ngọc Rồng, nâng cấp trang bị và đấu boss. Có điều khiển phím và cảm ứng.">
 <style>
 :root{--bg:#10172e;--fg:#e8ecff;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
@@ -9,7 +9,7 @@
 :root[data-theme="dark"]{--bg:#10172e;--fg:#e8ecff}
 html,body{width:100%;height:100%;min-height:100%;margin:0;overflow:hidden}
 body{background:var(--bg);color:var(--fg);font-family:system-ui,sans-serif;display:flex;flex-direction:column;gap:4px;align-items:center;justify-content:center;overflow:hidden;overscroll-behavior:none;user-select:none;-webkit-user-select:none}
-canvas{display:block;touch-action:none;border-radius:8px;max-width:100vw;max-height:100dvh}
+canvas{-webkit-touch-callout:none;display:block;touch-action:none;border-radius:8px;max-width:100vw;max-height:100dvh}
 @media (max-aspect-ratio: 4/3){canvas{border-radius:0}}
 #saveTools{flex:none;display:flex;gap:6px;align-items:center;padding:6px;background:rgba(8,12,30,.82);border:1px solid rgba(150,190,255,.35);border-radius:10px;backdrop-filter:blur(8px);font:12px system-ui;color:#e8ecff}
 #saveTools button{border:1px solid #7894c8;border-radius:7px;background:#24385f;color:#fff;padding:7px 9px;font-weight:650;cursor:pointer}
@@ -30,7 +30,7 @@ body{background:radial-gradient(ellipse at 50% 40%,#15314a,#071425 78%);color:#e
 #saveTools button:is(:hover,:focus-visible){border-color:#ffce72;color:#ffce72}
 #saveTools small{color:#a8c3d7;max-width:148px;padding:0 5px}
 #gameFrame canvas{box-shadow:0 0 0 1px #31516b,0 6px 32px #0005}
-@media(min-width:740px) and (min-height:500px){#saveTools:before{content:'CHÚ BÉ RỒNG   •   19.37';font-size:12px;font-weight:800;color:#ffce72;letter-spacing:1px;padding:0 10px;border-right:1px solid #31516b}}
+@media(min-width:740px) and (min-height:500px){#saveTools:before{content:'CHÚ BÉ RỒNG   •   19.47';font-size:12px;font-weight:800;color:#ffce72;letter-spacing:1px;padding:0 10px;border-right:1px solid #31516b}}
 
 #birthDialog{color:#eefaff;background:#0a1b30;border:1px solid #658daa;border-radius:16px;padding:20px;width:min(350px,80vw);font:14px system-ui}
 #birthDialog::backdrop{background:#030f20c9}
@@ -39,7 +39,16 @@ body{background:radial-gradient(ellipse at 50% 40%,#15314a,#071425 78%);color:#e
 #birthHint{color:#ffac91}
 #birthDialog button{border:0;border-radius:8px;padding:10px 15px;font-weight:700;background:#7ae7d2;color:#102839;cursor:pointer}
 #birthDialog #birthCancel{background:#254565;color:white;margin-right:10px}
+#saveTools{flex-wrap:wrap;justify-content:center;max-width:100%;box-sizing:border-box}
+.safe42{max-width:min(440px,85vw);background:#10243b;color:white;padding:20px;border:1px solid #648ab8;border-radius:14px;font:15px/1.5 system-ui}
+.safe42::backdrop{background:#030b1ee0}
+.safe42 button{background:#214970;color:white;border:1px solid #75a1cc;border-radius:8px;padding:10px;margin:4px;cursor:pointer}
+#copies42 button{display:block;width:100%;margin:6px 0;text-align:left}
 </style></head><body>
+<dialog class="safe42" id="guard42" oncancel="event.preventDefault()"><strong>Bảo vệ bản lưu</strong><p id="why42"></p>
+<div id="fix42"><button onclick="choose42()">Bản dự phòng</button><button onclick="id42('import42').click()">Nhập JSON</button><input hidden id="import42" type="file" accept=".json" onchange="if(this.files[0])importBrowserSave(this.files[0]);this.value=''"></div>
+<button onclick="location.reload()">Tải lại</button></dialog>
+<dialog class="safe42" id="picker42"><strong>Chọn bản dự phòng trên máy này</strong><div id="copies42"></div><button onclick="this.parentNode.close()">Đóng</button></dialog>
 <dialog id="birthDialog" aria-labelledby="birthTitle"><form id="birthForm">
 <label id="birthTitle" for="birthInput">Đặt tên cho con</label>
 <p>Tối đa 16 ký tự, gồm chữ cái, số và khoảng trắng. Xác nhận sẽ dùng 1 Giấy khai sinh.</p>
@@ -50,9 +59,9 @@ body{background:radial-gradient(ellipse at 50% 40%,#15314a,#071425 78%);color:#e
 <div id="saveTools" aria-label="Quản lý dữ liệu lưu">
  <small id="browserSaveStatus">Lưu trên trình duyệt</small>
  <button type="button" id="saveNowBtn">Lưu ngay</button>
- <button type="button" id="backupBtn">Sao lưu</button>
+ <button type="button" id="boost39" style="color:#ffca58;background:#302211">Bố +500 triệu SM</button> <button type="button" id="backupBtn">Sao lưu</button>
  <button type="button" id="restoreBtn">Khôi phục</button>
- <input id="saveFile" type="file" accept=".json,application/json">
+ <button type="button" onclick="choose42()">Dự phòng</button><input id="saveFile" type="file" accept=".json,application/json">
 </div>
 <div id="gameFrame"><canvas id="c" width="1600" height="900"></canvas></div>
 <script>
@@ -399,8 +408,21 @@ addEventListener('resize',fit);fit();
 const isTouch='ontouchstart' in window||navigator.maxTouchPoints>0;
 const MAP={fusion:['y'],ss:['t'],kai:['r'],orb:['i'],left:['arrowleft','a'],right:['arrowright','d'],jump:['arrowup','w',' '],atk:['j','k','z'],monkey:['g'],fly:['f'],down:['arrowdown','s'],kame:['l'],homeKid:['v'],superK:['u'],karinBean:['n'],bean:['h'],talk:['e'],world:['m'],quests:['q'],bag:['b'],stats:['c'],esc:['escape']};
 const keys={},touch={},prev={};
-const btns=[{k:'fusion',x:66,y:320,t:'Y',c:()=>P.fusion.known},{k:'ss',x:150,y:320,t:'T',c:()=>ssLimit()},{k:'kai',x:320,y:320,t:'R',c:()=>!fused()&&P.sk.kai},{k:'orb',x:235,y:320,t:'I',c:()=>!fused()&&P.north.wins>=3},{k:'superK',x:405,y:320,t:'U',c:()=>P.superKnown},{k:'left',x:55,y:390,t:'◀'},{k:'right',x:140,y:390,t:'▶'},{k:'jump',x:W-140,y:390,t:'⤒'},{k:'atk',x:W-55,y:390,t:'👊'},{k:'talk',x:W-225,y:390,t:'💬'},
- {k:'kame',x:W-55,y:320,t:'🔵',c:()=>P.sk.kame>0},{k:'bean',x:W-140,y:320,t:'🌱',c:()=>P.beans.length>0},{k:'fly',x:W-225,y:320,t:'☁',c:()=>canFly()},{k:'down',x:W-310,y:390,t:'⤓',c:()=>!!change19||P.fly||onLedge()},{k:'monkey',x:W-310,y:320,t:'🐵',c:()=>!fused()&&canMonkey()}];
+const btns=[
+ {k:'fusion',x:211,y:400,r:28,t:'Hợp',c:()=>P.fusion.known},
+ {k:'ss',x:276,y:400,r:28,t:'SS',c:()=>ssLimit()},
+ {k:'orb',x:341,y:400,r:28,t:'Cầu',c:()=>!fused()&&P.north.wins>=3},
+ {k:'kai',x:406,y:400,r:28,t:'Kai',c:()=>!fused()&&P.sk.kai},
+ {k:'superK',x:471,y:400,r:28,t:'Siêu',c:()=>P.superKnown},
+ {k:'monkey',x:438,y:333,r:28,t:'Khỉ',c:()=>!fused()&&canMonkey()},
+ {k:'down',x:505,y:333,r:28,t:'↓',c:()=>!!change19||P.fly||onLedge()},
+ {k:'talk',x:540,y:400,r:30,t:'Nói'},
+ {k:'fly',x:574,y:333,r:30,t:'Bay',c:()=>canFly()},
+ {k:'bean',x:646,y:307,r:31,t:'Ăn',c:()=>P.beans.length>0},
+ {k:'kame',x:735,y:292,r:34,t:'Kame',c:()=>P.sk.kame>0},
+ {k:'jump',x:634,y:389,r:40,t:''},
+ {k:'atk',x:736,y:386,r:44,t:'Đấm'}
+];
 addEventListener('keydown',e=>{if(dlg?.quick32){
  const k=e.key;
  if(/^\d$/.test(k)||k==='Backspace'||k==='Escape'||k==='Enter'){
@@ -411,28 +433,299 @@ addEventListener('keydown',e=>{if(dlg?.quick32){
 addEventListener('keyup',e=>keys[e.key.toLowerCase()]=0);
 addEventListener('blur',()=>{for(const k in keys)keys[k]=0});
 function xy(e){const r=cv.getBoundingClientRect();return[(e.clientX-r.left)*W/r.width,(e.clientY-r.top)*H/r.height]}
-function bt(x,y){const b=btns.find(b=>(!b.c||b.c())&&Math.hypot(b.x-x,b.y-y)<42);return b&&b.k}
+const pad47={x:98,y:349,id:null,dx:0,dy:0,h:0,v:0};
+const taps47=new Set(),swipes47=new Map();
+function move47(x,y){
+ const p=pad47,dx=x-p.x,dy=y-p.y,s=42/Math.max(42,Math.hypot(dx,dy));
+ p.dx=dx*s;p.dy=dy*s;
+ p.h=Math.abs(dx)>Math.max(13,Math.abs(dy)*.42)?Math.sign(dx):0;
+ const v=Math.abs(dy)>Math.max(p.v?17:29,Math.abs(dx)*.76)?Math.sign(dy):0;
+ if(v!==p.v&&v)taps47.add(v<0?'jump':'down');
+ p.v=v
+}
+function release47(id){
+ delete touch[id];swipes47.delete(id);
+ if(pad47.id===id)Object.assign(pad47,{id:null,dx:0,dy:0,h:0,v:0})
+}
+function clear47(){
+ for(const id in touch)delete touch[id];
+ swipes47.clear();release47(pad47.id);taps47.clear()
+}
+addEventListener('blur',clear47);
+addEventListener('orientationchange',clear47);
+document.addEventListener('visibilitychange',clear47);
+cv.addEventListener('contextmenu',e=>{if(isTouch)e.preventDefault()});
+function visible47(b){return !(familyMatch&&['talk','bean'].includes(b.k))&&(!b.c||b.c())}
+function bt(x,y){return btns.find(b=>Math.hypot(b.x-x,b.y-y)<=b.r+3&&visible47(b))?.k}
+function paint47(){
+ if(ui||dlg||scene)return;
+ const p=pad47;
+ g.save();
+ function disk(x,y,r,bg,edge,w=2){
+  g.beginPath();g.arc(x,y,r,0,Math.PI*2);g.fillStyle=bg;g.fill();
+  g.strokeStyle=edge;g.lineWidth=w;g.stroke()
+ }
+ function arrow(x,y,angle,size,color){
+  g.save();g.translate(x,y);g.rotate(angle);g.scale(size,size);
+  g.strokeStyle=color;g.lineWidth=4;g.lineCap='round';g.lineJoin='round';
+  g.beginPath();g.moveTo(-7,3);g.lineTo(0,-4);g.lineTo(7,3);g.stroke();g.restore()
+ }
+ disk(p.x,p.y,75,'#07183080','#c1efff99');
+ disk(p.x,p.y,45,'#10234344','#acefff55',1);
+ for(let i=0;i<4;i++){
+  const a=i*Math.PI/2;
+  arrow(p.x+59*Math.sin(a),p.y-59*Math.cos(a),a,1.15,'#e8fbff')
+ }
+ const x=p.x+p.dx,y=p.y+p.dy;
+ disk(x,y,28,p.id===null?'#214465db':'#177e90','#8af5ed',3);
+ disk(x,y,20,'#87f6ff22','#cafaff66',1);
+ for(const b of btns){
+  if(!visible47(b))continue;
+  const jump=b.k==='jump',atk=b.k==='atk',on=down(b.k),r=b.r;
+  const edge=jump?'#81fff1':atk?'#ffd075':'#d7eeffbd';
+  disk(b.x,b.y,r,on?'#14778eeb':jump?'#073f51c9':atk?'#653015c9':'#0b1d39ac',edge,on?4:2);
+  if(jump){
+   let lift=0;for(const v of swipes47.values())lift=Math.max(lift,v.lift);
+   arrow(b.x,b.y-10-lift,0,1.5,edge);arrow(b.x,b.y+2-lift,0,1.5,edge);
+   T('NHẢY',b.x,b.y+23,'white','bold 13px system-ui','center')
+  }else T(b.t,b.x,b.y+(atk?10:7),'white',atk?'bold 22px system-ui':'bold 18px system-ui','center')
+ }
+ g.restore()
+}
+
 let hot=[];
 cv.addEventListener('pointerdown',e=>{const[x,y]=xy(e);if(startGearDrag(e,x,y))return;
  for(let i=hot.length-1;i>=0;i--){const h=hot[i];if(x>=h.x&&x<=h.x+h.w&&y>=h.y&&y<=h.y+h.h){h.fn();return}}
  if(dlg&&!dlg.btns){closeDlg();return}
  if(ui||dlg)return;
- const k=bt(x,y);if(k)touch[e.pointerId]=k});
-cv.addEventListener('pointermove',e=>{if(e.pointerId in touch){const[x,y]=xy(e),k=bt(x,y);if(k)touch[e.pointerId]=k;else delete touch[e.pointerId]}});
-['pointerup','pointercancel','pointerleave'].forEach(t=>cv.addEventListener(t,e=>delete touch[e.pointerId]));
-const down=a=>MAP[a].some(k=>keys[k])||Object.values(touch).includes(a);
+ const id=e.pointerId;
+ if(isTouch&&Math.hypot(x-pad47.x,y-pad47.y)<=82){
+  if(pad47.id!==null)return;
+  pad47.id=id;move47(x,y)
+ }else{
+  const k=bt(x,y);if(!k)return;
+  touch[id]=k;taps47.add(k);if(k==='jump')swipes47.set(id,{start:y,lift:0})
+ }
+ if(cv.hasPointerCapture(id)===false&&e.buttons)try{cv.setPointerCapture(id)}catch{}
+});
+cv.addEventListener('pointermove',e=>{if(e.pointerId===pad47.id)move47(...xy(e));const swipe=swipes47.get(e.pointerId);if(swipe)swipe.lift=Math.min(12,Math.max(0,(swipe.start-xy(e)[1])*.28))});
+for(const ev of ['pointerup','pointercancel','lostpointercapture'])cv.addEventListener(ev,e=>release47(e.pointerId));
+const held47=a=>MAP[a].some(k=>keys[k])||Object.values(touch).includes(a)||
+ (a==='left'?pad47.h<0:a==='right'?pad47.h>0:a==='jump'?pad47.v<0:a==='down'?pad47.v>0:false);
+const down=a=>taps47.has(a)||held47(a);
 const pressed=a=>down(a)&&!prev[a];
-const keep=()=>{for(const a in MAP)prev[a]=down(a)};
+const keep=()=>{if(ui||dlg)clear47();taps47.clear();for(const a in MAP)prev[a]=held47(a)};
 /* ============ 3. TRẠNG THÁI & LƯU GAME ============ */
 /* 3.1. Dữ liệu người chơi, tạo mới, nạp và lưu */
 let P,lvl,li=0,enemies=[],parts=[],floats=[],projs=[],eprojs=[],msg='',msgT=0,cam=0,atkId=0,ui=null,dlg=null;
 let saveState='Đang khởi tạo',saveFailed=false;
-const KEYS=['islandBoss37','respawn36','fusion','shards','activeSS','manuals','instant','blinkUntil','souls','ssTime','ssRest','voyage','north','hunt','meat','extraGear','stones','superKnown','superCD','family','power','gold','gems','beans','items','eq','al','sk','q','flags','hasBook','books','kills','tree','tb','mk','mkCd','wb','army','balls','armyCd','li','charms','buffs','riceBuff','karin','piccolo','superWater','capsules','radars','dragonRadarUntil','adminBoostV1','ver'];
-function fresh(){return{islandBoss37:{},respawn36:{},fusion:{books:0,known:false,end:0,ready:0},shards:[0,0,0,0,0],activeSS:0,manuals:0,instant:false,blinkUntil:0,souls:0,ssTime:0,ssRest:0,voyage:{vip:false},north:{wins:0,orb:0,rest:0,nextFight:0},hunt:{step:0,due:0,hp:0},meat:0,extraGear:{},stones:0,superKnown:false,superCD:0,family:{pearl:0,child:null,share:0,shareDigit:0,misses:0,fraction:0},power:CFG.POW0,gold:0,gems:0,beans:[],items:[],eq:{ao:null,quan:null,gang:null,giay:null,nhan:null,acc:null,train:null,mount:null,ct:null},al:{hp:0,ki:0,atk:0},
- sk:{punch:1,kame:0,monkey:0,kai:0,ss:0},q:{i:0,st:'new',c:[]},flags:{shop:false,spar:false,boss:false,monkey:false},hasBook:false,books:[],kills:0,tree:{lv:1,stock:1,readyAt:0,cooldownAt:0,upAt:0},tb:{acc:0,buff:0,tier:1,reserve:0},charms:{wisdom:0,defense:0,attack:0,disciple:0},buffs:{wisdom:0,defense:0,attack:0,disciple:0},riceBuff:0,karin:{assassin:0,catWin:0,learned:0,beans:0,stock:2,regrowAt:0,nextEatAt:0},adminBoostV1:false,mk:0,mkCd:0,piccolo:{tampori:0,drum:0,defeated:0},superWater:0,capsules:0,radars:0,dragonRadarUntil:0,wb:{dog:{cd:45,map:null},fox:{cd:45,map:null},cat:{cd:45,map:null}},army:{},balls:[],armyCd:0,li:VIL,ver:6}}
-function load(){try{return JSON.parse(localStorage.getItem(CFG.SAVE))||{}}catch(e){return{}}}
+const KEYS=['invasion38','islandBoss37','respawn36','fusion','shards','activeSS','manuals','instant','blinkUntil','souls','ssTime','ssRest','voyage','north','hunt','meat','extraGear','stones','superKnown','superCD','family','power','gold','gems','beans','items','eq','al','sk','q','flags','hasBook','books','kills','tree','tb','mk','mkCd','wb','army','balls','armyCd','li','charms','buffs','riceBuff','karin','piccolo','superWater','capsules','radars','dragonRadarUntil','adminBoostV1','buff500v39','ver'];
+function fresh(){return{invasion38:{map:'',step:0,due:0,won:false},islandBoss37:{},respawn36:{},fusion:{books:0,known:false,end:0,ready:0},shards:[0,0,0,0,0],activeSS:0,manuals:0,instant:false,blinkUntil:0,souls:0,ssTime:0,ssRest:0,voyage:{vip:false},north:{wins:0,orb:0,rest:0,nextFight:0},hunt:{step:0,due:0,hp:0},meat:0,extraGear:{},stones:0,superKnown:false,superCD:0,family:{pearl:0,child:null,share:0,shareDigit:0,misses:0,fraction:0},power:CFG.POW0,gold:0,gems:0,beans:[],items:[],eq:{ao:null,quan:null,gang:null,giay:null,nhan:null,acc:null,train:null,mount:null,ct:null},al:{hp:0,ki:0,atk:0},
+ sk:{punch:1,kame:0,monkey:0,kai:0,ss:0},q:{i:0,st:'new',c:[]},flags:{shop:false,spar:false,boss:false,monkey:false},hasBook:false,books:[],kills:0,tree:{lv:1,stock:1,readyAt:0,cooldownAt:0,upAt:0},tb:{acc:0,buff:0,tier:1,reserve:0},charms:{wisdom:0,defense:0,attack:0,disciple:0},buffs:{wisdom:0,defense:0,attack:0,disciple:0},riceBuff:0,karin:{assassin:0,catWin:0,learned:0,beans:0,stock:2,regrowAt:0,nextEatAt:0},adminBoostV1:false,buff500v39:false,mk:0,mkCd:0,piccolo:{tampori:0,drum:0,defeated:0},superWater:0,capsules:0,radars:0,dragonRadarUntil:0,wb:{dog:{cd:45,map:null},fox:{cd:45,map:null},cat:{cd:45,map:null}},army:{},balls:[],armyCd:0,li:VIL,ver:6}}
+// 19.43. Chỉ phiên sở hữu khóa và còn đúng bản gốc mới được ghi.
+const disk42={active:false,owner:false,base:null,token:Date.now()+'-'+Math.random(),
+ lease:CFG.SAVE+'.lease42',old:CFG.SAVE+'.before42',prev:CFG.SAVE+'.previous42',undo:CFG.SAVE+'.undo42'};
+const id42=id=>document.getElementById(id);
+function valid42(s){
+ return !!s&&Number.isFinite(s.power)&&Number.isInteger(s.ver)&&s.ver>=3&&s.ver<=10&&
+ Number.isInteger(s.q?.i)&&s.q.i>=0&&s.q.i<=QUESTS.length&&['new','active','ready'].includes(s.q.st)&&
+ Array.isArray(s.items)&&['gold','gems'].every(k=>Number.isFinite(s[k]))&&
+ ['al','eq','sk'].every(k=>s[k]&&typeof s[k]==='object'&&!Array.isArray(s[k]))&&
+ (s.ver<10||['family','voyage','flags','tree','fusion'].every(k=>s[k]&&typeof s[k]==='object'&&!Array.isArray(s[k])))&&
+ (!s.session42||KEYS.every(k=>{const v=s[k],d=template42[k];return v!=null&&typeof v===typeof d&&Array.isArray(v)===Array.isArray(d)}))
+}
+let template42;
+function parse42(raw){try{const s=JSON.parse(raw);return valid42(s)?s:null}catch{return null}}
+function load(){return disk42.base===null?{}:JSON.parse(disk42.base)}
+function stop42(message,recover=false){
+ disk42.active=false;
+ id42('saveTools').inert=true;id42('gameFrame').inert=true;
+ id42('why42').textContent=message;
+ id42('fix42').hidden=!recover;
+ const box=id42('guard42');if(!box.open)box.showModal()
+}
+function stale42(){
+ disk42.owner=false;
+ stop42('Bản lưu đang được dùng hoặc đã thay đổi ở tab khác. Hãy đóng các tab game khác rồi tải lại. Tab này đã ngừng ghi.')
+}
+function lease42(){return JSON.parse(localStorage.getItem(disk42.lease)||'null')}
+function claim42(){
+ const d=disk42,l=lease42();
+ if(l&&l.id!==d.token&&l.until>Date.now()&&l.until<=Date.now()+16000)return false;
+ localStorage.setItem(d.lease,JSON.stringify({id:d.token,until:Date.now()+15000}));
+ return lease42()?.id===d.token
+}
+function current42(){
+ const d=disk42;
+ if(!d.owner||restoringSave)return false;
+ if((d.fallback&&lease42()?.id!==d.token)||localStorage.getItem(CFG.SAVE)!==d.base){stale42();return false}
+ return true
+}
+function write42(raw,replace=false){
+ const d=disk42;
+ if(!current42())return false;
+ if(!parse42(raw))throw Error('Dữ liệu không hợp lệ');
+ if(raw===d.base)return true;
+ if(replace&&d.base!==null){
+  localStorage.setItem(d.active&&parse42(d.base)?d.undo:CFG.SAVE+'.damaged42',d.base)
+ }else if(d.base!==null&&(!d.next||Date.now()>=d.next)){
+  localStorage.setItem(d.prev,d.base);d.next=Date.now()+60000
+ }
+ if(!current42())return false;
+ localStorage.setItem(CFG.SAVE,raw);d.base=raw;
+ return true
+}
+function replace42(raw){
+ if(familyMatch||!current42())return;
+ if(!write42(raw,true))return;
+ restoringSave=true;disk42.active=false;location.reload()
+}
+function choose42(){
+ if(familyMatch)return alert('Hãy kết thúc đấu tập trước khi khôi phục.');
+ try{
+  if(!current42())return;
+  for(const k in keys)keys[k]=0;clear47();
+  const list=id42('copies42');list.replaceChildren();
+  for(const [name,key] of [['Tự động',disk42.prev],['Trước khi khôi phục',disk42.undo],['Trước bản 19.43',CFG.SAVE+'.before43'],['Trước bản 19.42',disk42.old]]){
+   const raw=localStorage.getItem(key),s=parse42(raw);if(!s)continue;
+   const btn=document.createElement('button');
+   btn.textContent=name+' • '+s.power.toLocaleString('vi-VN')+' SM • '+s.q.i+' NV đã trả'+(s.session42?.at?' • '+new Date(s.session42.at).toLocaleString('vi-VN'):'');
+   btn.onclick=()=>{try{if(confirm('Thay tiến trình hiện tại bằng bản này? '+btn.textContent))replace42(raw)}catch(e){alert('Chưa thể khôi phục. '+e.message)}};
+   list.append(btn)
+  }
+  if(!list.children.length)list.textContent='Chưa có bản dự phòng trên trình duyệt này.';
+  id42('picker42').showModal()
+ }catch(e){alert(e.message)}
+}
+function launch42(){
+ const d=disk42;d.owner=true;
+ try{
+  template42=fresh();d.base=localStorage.getItem(CFG.SAVE);
+  const s=parse42(d.base);
+  if(!s&&(d.base!==null||[d.prev,d.old,d.undo,CFG.SAVE+'.before43'].some(k=>localStorage.getItem(k)!==null)))
+   return stop42('Không đọc được bản lưu chính. Game đã dừng tự lưu. Hãy chọn bản dự phòng hoặc nhập tệp JSON.',true);
+  if(s&&!s.session42&&localStorage.getItem(d.old)===null)localStorage.setItem(d.old,d.base);
+  if(s?.session42&&!Number.isFinite(s.session42.clock43)&&localStorage.getItem(CFG.SAVE+'.before43')===null)
+   localStorage.setItem(CFG.SAVE+'.before43',d.base);
+  init();roomTick();tick38();
+  d.active=true;
+  if(!save())return stop42('Không thể lưu an toàn. Hãy kiểm tra dung lượng và quyền lưu của trình duyệt.',d.owner);
+  if(localStorage.getItem(d.prev)===null)localStorage.setItem(d.prev,d.base);
+  id42('saveTools').inert=id42('gameFrame').inert=false;
+  setInterval(save,5000);say('Chú Bé Rồng - Bắt đầu!');requestAnimationFrame(loop)
+ }catch(e){console.error(e);stop42('Không thể mở dữ liệu. Game đã dừng ghi để bảo vệ nhân vật. '+e.message,true)}
+}
+function start42(){
+ const d=disk42;
+ id42('saveTools').inert=id42('gameFrame').inert=true;
+ if(navigator.locks?.request){
+  navigator.locks.request(CFG.SAVE+'.writer42',{ifAvailable:true},lock=>{
+   if(!lock)return stale42();
+   return new Promise(resolve=>{d.release=resolve;launch42()})
+  }).catch(()=>stop42('Trình duyệt không cho phép khóa bản lưu. Hãy kiểm tra quyền lưu và tải lại.'));
+ }else{
+  try{
+   d.fallback=true;
+   if(!claim42())return stale42();
+   setTimeout(()=>{try{
+    if(lease42()?.id!==d.token)return stale42();
+    launch42();setInterval(()=>{if(d.owner&&(!current42()||!claim42()))stale42()},4000)
+   }catch{stale42()}},120)
+  }catch{stop42('Không thể truy cập bộ nhớ trình duyệt. Hãy kiểm tra quyền lưu.')}
+ }
+}
+addEventListener('storage',e=>{
+ if(disk42.owner&&(e.key===null||e.key===CFG.SAVE||e.key===disk42.lease))current42()
+});
+addEventListener('pagehide',()=>{
+ const d=disk42;
+ if(d.active)save();
+ d.active=d.owner=false;d.release?.();
+ if(d.fallback&&lease42()?.id===d.token)localStorage.removeItem(d.lease)
+});
+addEventListener('pageshow',e=>{if(e.persisted)location.reload()});
+for(const event of ['keydown','keyup','pointerdown','touchstart'])addEventListener(event,e=>{
+ if((!disk42.active||id42('picker42').open)&&(event.startsWith('key')||!e.target.closest?.('dialog.safe42')))e.stopImmediatePropagation()
+},true);
+// Chỉ nối lại các trận trên đúng map. Trận đấu theo vòng vẫn tuân theo luật đăng ký cũ.
+function persistBoss42(e){
+ return !e.dead&&e.hp>0&&!e.duel&&!e.tour&&!e.challenge&&!e.training&&!e.copy&&!e.raid&&
+ (e.inv38||e.floor13||e.lord||e.arc||e.hallBoss||e.wb||e.story||e.piccoloBoss||e.tamporiBoss||e.drumBoss)
+}
+const fields42=['hp','sonD','fatherD','aggro','acd','kc','gc','heal13','stoned','brood','call194','special','used19','tries19','wait19','stuns','evolve','morph','charge','cloneDone','picoUltUsed','picoUltCharge'];
+// 19.43. Lưu vị trí thật và tâm ngắm riêng để tải lại không trở thành một lần né.
+function aim43(){
+ if(lvl.id!=='squad19')return;
+ const e=enemies.find(v=>v.type==='ginyu'&&v.cast19&&!v.dead);
+ if(e)return {x:e.x,y:e.y,px:P.x,py:P.y,fly:P.fly}
+}
+function restoreAim43(s){
+ if(lvl.id!=='squad19'||change19)return;
+ const e=enemies.find(v=>v.type==='ginyu'&&v.cast19&&!v.dead);
+ if(!e)return;
+ const a=s?.map===lvl.id?s.aim43:null;
+ if(a&&[a.x,a.y,a.px,a.py].every(Number.isFinite)){
+  e.x=clamp19(a.x,0,lvl.width-e.w);e.y=clamp19(a.y,0,380-e.h);
+  P.x=clamp19(a.px,0,lvl.width-P.w);P.y=clamp19(a.py,0,380-P.h);P.fly=!!a.fly
+ }else{
+  // Bản trước chưa ghi vị trí người chơi trong lúc ngắm.
+  P.x=clamp19(e.cast19.x-14,0,lvl.width-P.w);P.y=clamp19(e.cast19.y-24,0,380-P.h)
+ }
+ cam=clamp19(P.x-W/2,0,lvl.width-W)
+}
+function syncBody43(){
+ if(change19)Object.assign(change19.a,{ph:P.hp,ki:P.ki,px:P.x,py:P.y,ex:change19.e.x,ey:change19.e.y,hp:change19.e.hp})
+}
+function snapshot42(){
+ const bosses=enemies.filter(persistBoss42).map(e=>{
+  const row={type:e.type,wave:e.wave38,slot:e.slot36,child:e.slotA,x:e.x,y:e.y};
+  for(const k of fields42)if(Number.isFinite(e[k])||typeof e[k]==='boolean')row[k]=e[k];
+  if(e.story==='purple'&&e.cloneDone)row.clones=enemies.filter(v=>v.clone&&!v.dead&&v.hp>0).map(v=>({hp:v.hp,x:v.x}));
+  if(e.lord&&e.aim30)row.aim=e.aim30;
+  return row
+ });
+ return {at:Date.now(),clock43:P.clock43,aim43:aim43(),map:lvl.id,hp:P.hp,ki:P.ki,kcd:P.kcd,cast:P.castLevel,duel:P.duelCd,
+ punch:Math.max(P.atk||0,P.punchWait42||0),freeze:P.freezeT,slow:P.slowT,bosses}
+}
+function resume42(s){
+ if(!s||typeof s!=='object')return;
+ const num=(v,m)=>Number.isFinite(v)?Math.max(0,Math.min(v,m)):0;
+ if(!fused()&&s.hp>0&&Number.isFinite(s.hp)&&Number.isFinite(s.ki)){
+  P.hp=Math.min(maxHp(),s.hp);P.ki=num(s.ki,maxKi())
+ }
+ P.kcd=num(s.kcd,Math.max(...SK.kame.cd));P.castLevel=num(s.cast,7)||P.sk.kame;
+ P.duelCd=num(s.duel,5);P.punchWait42=num(s.punch,SK.punch.cd*Math.max(1,MK.slow||1));
+ if(s.map!==lvl.id||s.hp<=0||!Array.isArray(s.bosses))return;
+ P.freezeT=num(s.freeze,10);P.slowT=num(s.slow,10);
+ const rows=s.bosses.filter(v=>v&&typeof v.type==='string'&&Number.isFinite(v.hp)&&v.hp>0);
+ if(lvl.realm===2&&rows.some(v=>v.type==='lord29')&&!enemies.some(e=>e.lord))spawnStory('lord29',895,{aggro:99999});
+ const parent=activeA();
+ if(parent?.arc===9&&rows.some(r=>r.type===parent.type&&r.brood)){
+  for(const r of rows.filter(v=>v.type==='arc10'&&Number.isInteger(v.child)&&v.child>=0&&v.child<7)){
+   if(!enemies.some(e=>e.slotA===r.child))spawnStory('arc10',num(r.x,lvl.width-50),{slotA:r.child,aggro:9999,hitId:atkId})
+  }
+ }
+ for(const e of enemies.filter(persistBoss42)){
+  const r=rows.find(v=>v.type===e.type&&v.wave===e.wave38&&v.slot===e.slot36&&v.child===e.slotA);
+  if(!r)continue;
+  for(const k of fields42)if(Number.isFinite(r[k])||typeof r[k]==='boolean')e[k]=r[k];
+  e.hp=Math.min(e.mhp,r.hp);
+  if(e.lord&&r.aim&&[r.aim.x,r.aim.y,r.aim.t].every(Number.isFinite))e.aim30=r.aim;
+  if(e.story==='purple'&&e.cloneDone&&Array.isArray(r.clones)){
+   e.shieldBy='clone';
+   for(const v of r.clones.slice(0,6))if(v?.hp>0)spawnStory('clone',num(v.x,lvl.width-28),{hp:num(v.hp,ENEMY.clone.hp),aggro:1e9})
+  }
+  if(e.inv38&&e.type==='zarbon')phase17(e,true);
+  if(e.inv38&&e.form20===4)rage20(e);
+  if(Number.isFinite(r.x))e.x=num(r.x,lvl.width-e.w);
+  if(Number.isFinite(r.y))e.y=num(r.y,CFG.GROUND-e.h)
+ }
+}
+
 let restoringSave=false;
-function save(){if(P?.fusion?.end){P.fusion.hp=P.hp;P.fusion.ki=P.ki}if(familyMatch)return familyMatch.saved;if(restoringSave)return false;try{P.li=li;pruneRespawns36();const o={};KEYS.forEach(k=>o[k]=P[k]);if(lvl?.beyond)o.beyondX=P.x;if(P.kai)o.north={...P.north,rest:Date.now()+5000};if(lvl?.id==='orbit'&&trainingNow())o.north={...o.north,nextFight:Date.now()+NORTH_BREAK};localStorage.setItem(CFG.SAVE,JSON.stringify(o));saveState='Đã lưu';saveFailed=false;return true}catch(e){saveState='Không thể lưu';saveFailed=true;return false}}
+function save(){if(!disk42.active)return false;
+ if(inClock43){pending43=true;return true}
+ syncBody43();if(P?.fusion?.end){P.fusion.hp=P.hp;P.fusion.ki=P.ki}if(familyMatch)return familyMatch.saved;if(restoringSave)return false;try{P.li=li;pruneRespawns36();const o={};KEYS.forEach(k=>o[k]=P[k]);o.invasion38={...P.invasion38,skill39:snapshot39()};if(lvl?.beyond)o.beyondX=P.x;if(P.kai)o.north={...P.north,rest:Date.now()+5000};if(lvl?.id==='orbit'&&trainingNow())o.north={...o.north,nextFight:Date.now()+NORTH_BREAK};o.session42=snapshot42();if(!write42(JSON.stringify(o)))return false;saveState='Đã lưu';saveFailed=false;return true}catch(e){saveState='Không thể lưu';saveFailed=true;id42('browserSaveStatus').textContent='Lỗi lưu • Kiểm tra dung lượng';return false}}
 // Công cụ lưu cục bộ: dữ liệu vẫn nằm trong trình duyệt; tệp JSON dùng để sao lưu/chuyển máy.
 function exportBrowserSave(){
  if(!save())return alert('Không lưu được vào trình duyệt. Hãy kiểm tra chế độ riêng tư hoặc dung lượng lưu trữ.');
@@ -444,9 +737,9 @@ function exportBrowserSave(){
 }
 function importBrowserSave(file){if(familyMatch)return alert("Hãy kết thúc đấu tập trước khi khôi phục.");
  const reader=new FileReader();reader.onload=()=>{try{const pack=JSON.parse(reader.result);
-  if(!pack||pack.app!=='chu-be-rong'||pack.format!==1||!pack.data||typeof pack.data!=='object'||Array.isArray(pack.data)||!Number.isFinite(pack.data.power)||!Number.isInteger(pack.data.ver)||pack.data.ver<3||pack.data.ver>10||!Number.isInteger(pack.data.q?.i)||pack.data.q.i<0||pack.data.q.i>QUESTS.length||!['new','active','ready'].includes(pack.data.q.st)||!Array.isArray(pack.data.items))throw new Error('Tệp không đúng định dạng bản sao lưu Chú Bé Rồng.');
+  if(!pack||!valid42(pack.data)||pack.app!=='chu-be-rong'||pack.format!==1||!pack.data||typeof pack.data!=='object'||Array.isArray(pack.data)||!Number.isFinite(pack.data.power)||!Number.isInteger(pack.data.ver)||pack.data.ver<3||pack.data.ver>10||!Number.isInteger(pack.data.q?.i)||pack.data.q.i<0||pack.data.q.i>QUESTS.length||!['new','active','ready'].includes(pack.data.q.st)||!Array.isArray(pack.data.items))throw new Error('Tệp không đúng định dạng bản sao lưu Chú Bé Rồng.');
   if(!confirm('Khôi phục dữ liệu từ bản sao lưu? Tiến trình hiện tại trên trình duyệt sẽ được thay thế.'))return;
-  localStorage.setItem(CFG.SAVE,JSON.stringify(pack.data));restoringSave=true;alert('Đã khôi phục dữ liệu. Game sẽ tải lại.');location.reload();
+  replace42(JSON.stringify(pack.data));
  }catch(e){restoringSave=false;alert('Không thể khôi phục: '+e.message)}};reader.onerror=()=>alert('Không đọc được tệp đã chọn.');reader.readAsText(file);
 }
 
@@ -528,6 +821,11 @@ function init(){const s=load(),d=fresh();
  if(!d.adminBoostV1){d.power=Math.max(d.power,50000);d.gold=Math.max(d.gold,100000);d.gems=Math.max(d.gems,100000);d.adminBoostV1=true;}
  P=Object.assign(d,{x:80,y:CFG.GROUND-48,vx:0,vy:0,w:28,h:48,face:1,jumps:0,atk:0,pd:0,kcd:0,ivt:60,fly:false,duelCd:0,freezeT:0,slowT:0,hp:0,ki:0});
  if(qi<13&&P.eq.ct==='ct_noel'){P.eq.ct=null;if(!P.items.includes('ct_noel'))P.items.push('ct_noel')}
+ const inv=P.invasion38;
+ if(qi<28||!earth38.some(l=>l.id===inv.map)) {inv.map='';inv.step=0}
+ inv.step=Math.min(8,Math.max(0,inv.step|0));inv.won=qi>=28&&inv.won===true;
+ if(!Number.isFinite(inv.due))inv.due=0;
+ sync38();
  normalizeFusion();initChi();if(!P.eq.train&&!P.tb.buff&&P.tb.reserve)swapTraining(3-P.tb.tier);
  if(qi===13&&P.q.st!=='new'){
   if(P.q.c[0]||P.q.st==='ready')P.flags.popo=true;
@@ -537,8 +835,21 @@ function init(){const s=load(),d=fresh();
  syncBalls();
  if(P.mk>0&&!canMonkey())P.mk=0;
  if(pts()<0)P.al={hp:0,ki:0,atk:0};P.hp=maxHp();P.ki=maxKi();
- li=Math.max(0,Math.min(LEVELS.length-1,P.li|0));if(roomState().end>0)li=LV(ROOM_ID);if(blocked(LEVELS[li],'restore')&&LEVELS[li].id!=='hatmitArena')li=VIL;loadLevel(LEVELS[li],true);
- if(fused()){P.hp=Math.min(maxHp(),P.fusion.hp);P.ki=Math.min(maxKi(),P.fusion.ki);fusionTick()}
+ li=Math.max(0,Math.min(LEVELS.length-1,P.li|0));{
+ const room=roomState(),now=Date.now();
+ if(!Number.isFinite(room.end)||room.end>now+660000||qi<22)room.end=0;
+ if(!Number.isFinite(room.next)||room.next>now+1260000)room.next=room.end?room.end+600000:0;
+ if(room.end>now)li=LV(ROOM_ID);
+ else if(room.end>0||LEVELS[li].id===ROOM_ID){room.end=0;li=qi>=22?LV('skyTemple'):VIL}
+ if(LEVELS[li].cup33&&P.sk.ss<4)li=VIL;
+ }
+ if(blocked(LEVELS[li],'restore')&&LEVELS[li].id!=='hatmitArena')li=VIL;loadLevel(LEVELS[li],true);
+ resume42(s.session42);
+ resume39(inv.skill39);delete inv.skill39;
+ if(fused()){P.hp=Math.min(maxHp(),P.fusion.hp);P.ki=Math.min(maxKi(),P.fusion.ki)}
+ restoreAim43(s.session42);
+ P.clock43=Number.isFinite(s.session42?.clock43)?s.session42.clock43:Date.now();
+ clock43();syncBody43()
  if(lvl.beyond&&Number.isFinite(s.beyondX)){
   P.x=Math.max(30,Math.min(lvl.width-50,s.beyondX));
   cam=Math.max(0,Math.min(lvl.width-W,P.x-W/2))
@@ -551,8 +862,13 @@ const mkfx=k=>P.mk>0?(MK[k]||0):0; // hệ số biến hình khỉ
 const envfx=k=>lvl&&lvl.env&&!immune()?(lvl.env[k]||0):0; // môi trường lạnh/nóng (Áo bông miễn lạnh, Lạc đà miễn nóng)
 const pm=k=>Math.round((tm(k)+gear(k+'P')+mkfx(k)+envfx(k)+ssPct(k))*100); // tổng % cộng thêm (số nguyên, tránh sai số)
 const mulp=(v,k)=>Math.round(v*(100+pm(k))/100);
-const maxHp=()=>weight13(0.85,joined('hp')+gravity(mulp((CFG.HP+P.al.hp*CFG.PT_HP)*ssBase()+gear('hp'),'hp'),.8));
-const maxKi=()=>weight13(0.85,joined('ki')+gravity(mulp((CFG.KI+P.al.ki*CFG.PT_KI)*ssBase()+gear('ki'),'ki'),.8));
+// Phần của bố trước khi cộng chỉ số của con và áp trọng lực Babidi.
+function ownVital45(k){
+ const base=k==='hp'?CFG.HP+P.al.hp*CFG.PT_HP:CFG.KI+P.al.ki*CFG.PT_KI;
+ return gravity(mulp(base*ssBase()+gear(k),k),.8)
+}
+const maxHp=()=>weight13(.85,joined('hp')+ownVital45('hp'));
+const maxKi=()=>weight13(.85,joined('ki')+ownVital45('ki'));
 const atk=()=>weight13(0.9,joined('atk')+Math.max(1,Math.round((1+kBoost())*gravity(Math.round(mulp((CFG.ATK+P.al.atk*CFG.PT_ATK)*ssBase()+gear('atk'),'atk')*(P.karin&&P.karin.learned?1.1:1)),.9))));
 const dr=()=>Math.min(.6,gear('dr')+mkfx('dr'))+[0,.15,.2,.15,.25,.25][ssRank()],crit=()=>P.mk>0?1:Math.min(.5,gear('crit')+winterBonus())+[0,.1,.1,.15,.25,.25][ssRank()],critMul=()=>(2+gear('critD')+winterBonus()+ninjaBonus()+[0,.1,.15,.15,.25,.25][ssRank()])*(1+kBoost()),def=()=>gear('def')+(ssRank()===1?100:0);
 const buffOn=k=>!!(P.buffs&&P.buffs[k]>Date.now());
@@ -659,16 +975,23 @@ function resetDepartingBoss(id){
  }
 }
 function loadLevel(l,restoring=false){
+ // Kiểm tra lại đích cho cả đường tải trực tiếp và hồi sinh.
+ if(!l||((l.cup33||l.realm||l.floor13||l.holy||l.id===ROOM_ID||l.id==='inferno')&&blocked(l,'restore'))){
+  li=VIL;l=LEVELS[li];P.x=80;P.y=CFG.GROUND-P.h
+ }
  seal=null;flashes=[];shift20=null;quake20=0;
  if(lvl&&!restoring){
   if(lvl.id!==l.id)resetDepartingBoss(lvl.id);
   else if(lvl.chief)retreat17()
  }
+ if(change19?.e.inv38)change19=null;
+ if(enemies.some(v=>v.inv38&&v.type==='guldo'&&v.stuns))P.freezeT=0;
  if(lvl?.id==='squad19'){P.freezeT=0;change19=null;guests19=[]}
  if(lvl?.cup33&&tour.on)tourEnd();if(lvl?.floor13)P.freezeT=0;
  if(l.floor13===6&&fused())split12(false);
  endOrb();gravityTransfer(l);stopSuper();comp=null;art.clear();art.resetFX();lvl=l;projs=[];eprojs=[];floats=[];parts=[];
- enemies=l.spawns.map(([t,x],i)=>spawnSlot36(l,t,x,i));
+ enemies=l.spawns.flatMap(([t,x],i)=>l.id===P.invasion38.map&&!ENEMY[t].hallBoss?[]:[spawnSlot36(l,t,x,i)]);
+ spawn38();
  if(l.floor13&&run13().won<l.floor13)spawnStory(l.id,610,{aggro:9999,hitId:atkId});
  if(l.id===ROOM_ID)roomSpawn();if(l.story)l.story();arrival17();if(l.arc)spawnA();huntTick();
  wbSpawnIn()}
@@ -679,7 +1002,11 @@ function beyondReturn(){if(lvl.id==='inferno')return 'Gặp Zanemba ở bên tr�
  return lvl.id==='court'?'Gặp Kami bên trái Phủ Diêm Vương để về Thần điện.':'Đi trái qua Đường Rắn độc, rồi gặp Kami ở Phủ Diêm Vương.'
 }
 function blocked(L,via){
- if(L?.cup33)return P.q.i<27?'Trả NV27 tại Bulma trước':via==='restore'||via==='whis'&&lvl?.realm===2?'':'Gặp Whis để đến võ đài';
+ if(!L)return 'Không có bản đồ này';
+ if(via!=='restore'&&lvl?.id===ROOM_ID)return 'Chờ hết giờ để về Thần điện.';
+ if(via!=='restore'&&locked13()&&!(via==='retreat40'&&L.id==='hall'))return lockMsg13;
+ if(L.id===ROOM_ID)return via==='restore'&&P.q.i>=22&&roomState().end>Date.now()?'':'Gặp Kami tại Thần điện sau NV22.';
+ if(L?.cup33)return !Number.isInteger(P.q.i)||P.q.i<27?'Trả NV27 tại Bulma trước':via==='restore'||via==='whis'&&lvl?.realm===2?'':'Gặp Whis để đến võ đài';
  if(lvl?.cup33&&via!=='restore')return !tour.on&&via==='ref33'&&L?.realm===2?'':'Gặp Trọng tài sau trận đấu';
 if(lvl?.realm&&via==='capsule')return 'Hãy quay lại qua NPC hoặc cổng trái';
  if(L?.holy&&via==='divine'&&lvl?.realm===2)return '';
@@ -691,15 +1018,14 @@ if(lvl?.realm&&via==='capsule')return 'Hãy quay lại qua NPC hoặc cổng tr�
  }
  if(via==='capsule'&&(lvl?.holy||L?.holy))return 'Thánh Địa cấm Capsule bay. Hãy gặp Kaioshin.';
  if(L?.holy)return P.q.i<25?'Hoàn thành NV25 trước':via==='restore'||via==='holy'&&atGuide14()?'':'Gặp Kaioshin tại Đại hội võ thuật';
- if(via!=='restore'&&locked13())return lockMsg13;
+
  if(L?.floor13){
  const s=run13(),i=L.floor13;
  if(P.q.i>=24&&(via==='restore'&&(i===s.won||i===s.won+1)||via==='guide13'&&lvl.id==='hall'&&i===s.won+1||via==='mage13'&&lvl.floor13===s.won&&i===s.won+1))return '';
  return 'Gặp Kaioshin tại Đại hội võ thuật sau NV24'
  }
  if(L?.id==='inferno')return P.q.i<24?'Hoàn thành NV24 trước':via==='restore'||via==='sage'&&lvl.id==='orbit'?'':'Gặp Thần Vũ Trụ Bắc Kaio';
- if(L?.id===ROOM_ID)return via==='restore'&&roomState().end>0?'':'Gặp Kami tại Thần điện sau NV22.';
- if(lvl?.id===ROOM_ID&&via!=='restore')return 'Chờ hết giờ để về Thần điện.';
+
  if(lock20(L?.id))return lock20(L.id);
  if(L?.sector&&P.q.i<17)return 'Hoàn thành nhiệm vụ 17 ở Cụ 10 trước.';
  if(via!=='restore'&&(lvl?.zad||L?.zad)){
@@ -711,7 +1037,6 @@ if(lvl?.realm&&via==='capsule')return 'Hãy quay lại qua NPC hoặc cổng tr�
  !(via==='gate'&&L?.alien&&lvl?.alien&&[lvl.L,lvl.R].includes(L.id)))return 'Hãy đi phi thuyền tại Trụ sở Capsule hoặc Bến Namek.'
  }
  if(via==='capsule'&&lvl?.beyond)return beyondReturn();
- if(!L)return 'Không có bản đồ này';
  if(L.beyond&&(P.q.i<16||via==='capsule'))return P.q.i<16?'Hoàn thành NV 16 trước':'Gặp Kami tại Thần điện';
  if(L.id==='farm'&&P.q.i<15)return 'Hoàn thành nhiệm vụ 15 để vào Cánh đồng quê';
  if(L.id==='wilds'&&P.q.i<16)return 'Hoàn thành nhiệm vụ 16 để vào Vùng đất hoang sơ';
@@ -772,7 +1097,7 @@ function stopSuper(){
  P.sCharge=P.sRay=null
 }
 function superTick(ds,frozen){
- P.superCD=Math.max(0,P.superCD-ds);if(P.superCD<1e-7)P.superCD=0;
+ if(familyMatch)P.superCD=Math.max(0,P.superCD-ds);if(P.superCD<1e-7)P.superCD=0;
  if(P.sRay&&(P.sRay.life-=ds)<=0)P.sRay=null;
  if(frozen||P.hp<=0){if(P.sCharge)stopSuper();return}
  if(!P.sCharge){
@@ -887,6 +1212,7 @@ function questKill(e){const q=P.q,Q=QUESTS[q.i];if(!Q||q.st!=='active')return;le
   if(G.drop){if(Math.random()<G.drop.rate){q.c[i]++;hit=true;popup(e.x,e.y-46,'+1 '+G.drop.name,'#ffd166')}}else{q.c[i]=(q.c[i]||0)+1;hit=true}});
  if(hit&&Q.goals.every((G,i)=>q.c[i]>=G.n)){q.st='ready';say('Mục tiêu xong!'+(Q.auto?'':' Về gặp '+QN[Q.npc]));if(Q.auto)finishQuest();save()}}
 function finishQuest(){const Q=QUESTS[P.q.i];if(!Q)return;
+ if(Q===mission38&&(!near38()||P.q.st!=='ready'||!P.invasion38.won))return;
  if(Q===cupQuest&&(!beerusNear33()||P.q.st!=='ready'||P.q.c[0]!==1))return;
  if(Q.npc==='bulma'&&(!atBulma31()||P.q.st!=='ready'||P.q.c[0]!==1||!relic29().won))return;
  if(Q.npc==='guide13'&&(!atGuide14()||P.q.st!=='ready'||!Q.goals.every((v,k)=>P.q.c[k]===1)))return;
@@ -894,7 +1220,7 @@ function finishQuest(){const Q=QUESTS[P.q.i];if(!Q)return;
  if(Q===mission20&&(lvl.id!=='bay17'||P.q.st!=='ready'||P.q.c.filter(Boolean).length!==4))return; if(Q===mission19&&(lvl.id!=='bay17'||P.q.st!=='ready'||P.q.c.filter(Boolean).length!==5))return; if(Q===namekRescue&&(P.q.st!=='ready'||rescueStep()!==-1||lvl.id!=='map5'))return;
  const earned=awardGold(Q.gold);P.power+=Q.pw;P.gems+=Q.gems||0;Q.onDone&&Q.onDone();
  say('✔ Hoàn thành NV: '+Q.title);popup(P.x,P.y-30,'+'+earned+' vàng','#ffd166');popup(P.x+50,P.y-52,'+'+Q.pw+' sức mạnh','#6ee7ff');if(Q.gems)popup(P.x-50,P.y-52,'+'+Q.gems+' ngọc','#ff9be6');
- setQuest(P.q.i+1,'new');save()}
+ setQuest(P.q.i+1,'new');if(Q===cupQuest)tick38();save()}
 /* 4.2. Hộp thoại, học chiêu và cửa hàng sách */
 function closeDlg(){const a=dlg.act;dlg=null;a&&a()}
 function pick(b){if(b.match&&waitNorth())return;dlg=null;b.fn&&b.fn()}
@@ -1008,6 +1334,7 @@ if(['angel29','lord29','home29'].includes(n.k)||n.k==='forge17'&&P.q.i>=26)retur
  else if(n.k==='bulma'){if(QUESTS[P.q.i]?.npc==='bulma')return bulma31();dlg={who:'Bulma',text:'Mình có Capsule bay và Máy dò tìm Ngọc Rồng Trái Đất. Tất cả đều thanh toán bằng ngọc nhé!',btns:[{t:'Cửa hàng',fn:()=>{ui='bulmaShop'}},{t:'Để sau',fn:()=>{}}]}}}
 /* 4.4. Cốt truyện Uru, quân đoàn độc ác và Ngọc Rồng */
 function uruTalk(n){
+ if(n.id==='uru'&&P.q.i===28)return uru38();
  if(n.id==='uru2'){dlg={who:'Uru',text:'Anh muốn rời khu băng giá và quay về à? Em sẽ dẫn anh ra.',btns:[{t:'Quay về',fn:()=>warp('uru',1000)},{t:'Ở lại',fn:()=>{}}]};return}
  const ok=P.q.i>8||(P.q.i===8&&P.q.st!=='new');
  if(!ok){dlg={who:'Uru',text:'Bố em bị quân đoàn độc ác sát hại... Nếu anh muốn giúp em, hãy nhận nhiệm vụ Ngọc Rồng ở Cụ 10 trước nhé.'};return}
@@ -1047,7 +1374,7 @@ function sceneUpdate(ds){scene.t+=ds;if(scene.phase==='summon'&&scene.t>4.5)open
 /* 4.5. Biến hình, hồi sinh và hệ thống nồi cơm */
 function monkey(){if(fused())return say('Đang Hợp Thể');if(P.ssTime)return say('Đang biến hình Siêu Saiyan');if(P.kai||orb)return say('Hãy kết thúc kỹ năng Bắc Kaio trước');if(!canMonkey())return say('Cần Đuôi khỉ và đã học chiêu Khỉ khổng lồ');if(P.mk>0)return say('Đang biến hình');if(P.mkCd>0)return say('Hồi chiêu: '+fmt(P.mkCd));
  const h=maxHp(),k=maxKi();P.mk=MK.dur;art.shock(P.x+14,P.y,'#ffb448',6);P.mkCd=MK.cd;P.hp+=maxHp()-h;P.ki+=maxKi()-k;say('Biến hình Khỉ khổng lồ!');boom(P.x+14,P.y+20,'#222222',30);save()}
-function respawnAt(id){const idx=LV(id);li=idx;loadLevel(LEVELS[idx]);const n=lvl.npcs.find(n=>n.k==='quest');P.x=n?n.x+60:80;P.y=CFG.GROUND-P.h;P.vy=0;P.vx=0;P.ivt=90;P.hp=maxHp();P.ki=maxKi();P.fly=false;say('Hồi sinh tại '+(n?n.name:'làng'));save()}
+function respawnAt(id){if(id!=='map5'||P.q.i<6)id='vil';const idx=LV(id);li=idx;loadLevel(LEVELS[idx]);const n=lvl.npcs.find(n=>n.k==='quest');P.x=n?n.x+60:80;P.y=CFG.GROUND-P.h;P.vy=0;P.vx=0;P.ivt=90;P.hp=maxHp();P.ki=maxKi();P.fly=false;say('Hồi sinh tại '+(n?n.name:'làng'));save()}
 function treeTick(){const tr=P.tree,now=Date.now();
  if(tr.upAt&&now>=tr.upAt){tr.lv++;tr.upAt=0;tr.stock=0;tr.cooldownAt=0;tr.readyAt=tr.lv===3?now+TREE[2].cookTime*1000:now+1000;say('Nồi cơm lên cấp '+tr.lv+'!');save()}
  if(tr.lv===3&&tr.stock===0&&tr.cooldownAt&&now>=tr.cooldownAt){tr.cooldownAt=0;tr.readyAt=now+TREE[2].cookTime*1000;say('Nồi cơm cấp 3 bắt đầu nấu mẻ mới!');save()}
@@ -1072,7 +1399,7 @@ function buyBulmaItem(kind,qty){const cost=kind==='capsule'?5:30,total=cost*qty;
 function useDragonRadar(){if(P.radars<=0)return say('Bạn không có Máy dò Ngọc Rồng');P.radars--;P.dragonRadarUntil=Date.now()+20*60*1000;ui=null;say('Đã bật Máy dò Ngọc Rồng Trái Đất trong 20 phút!');save()}
 function openCapsuleMap(){if(lvl.holy)return say('Thánh Địa cấm Capsule bay. Hãy gặp Kaioshin.');if(locked13())return say(lockMsg13);if(lvl.id===ROOM_ID)return say('Chờ hết giờ luyện để dùng chức năng này.');if(lvl.alien)return say('Capsule bị khóa • Quay lại bến tàu ở map 1');if(lvl.beyond)return say(beyondReturn());if(P.capsules<=0)return say('Bạn không có Capsule bay');journal.open('world',journal.target()||lvl.id)}
 function capsuleDestinations(){return LEVELS.filter(L=>L!==lvl&&!blocked(L,'capsule'))}
-function capsuleTravel(id){if(P.capsules<=0)return say('Bạn không còn Capsule bay');const idx=LV(id);if(idx===li)return say('Bạn đang ở bản đồ này');const why=blocked(LEVELS[idx],'capsule');if(why)return say(why);if(tour.on||challenge.on||enemies.some(e=>e.duel))return say('Hãy kết thúc trận đấu');P.capsules--;ui=null;warp(id,100);say('Capsule bay đưa bạn đến '+LEVELS[idx].name+'!');save()}
+function capsuleTravel(id){if(P.capsules<=0)return say('Bạn không còn Capsule bay');const idx=LV(id);if(idx===li)return say('Bạn đang ở bản đồ này');const why=blocked(LEVELS[idx],'capsule');if(why)return say(why);if(tour.on||challenge.on||enemies.some(e=>e.duel))return say('Hãy kết thúc trận đấu');P.capsules--;ui=null;warp(id,100,'capsule');say('Capsule bay đưa bạn đến '+LEVELS[idx].name+'!');save()}
 function drawBulmaShop(){panel('Cửa hàng Bulma');T('Ngọc hiện có: '+P.gems,470,64,'#ff9be6','bold 14px "Segoe UI", Arial, "DejaVu Sans", sans-serif');
  const rows=[['Capsule bay','Dùng một lần để dịch chuyển nhanh đến bản đồ đã mở. Có thể mua và cộng dồn.','capsule'],['Máy dò Ngọc Rồng Trái Đất','Kích hoạt 20 phút; mỗi quái bị hạ có 1% cơ hội rơi ngẫu nhiên Ngọc Rồng 1–7 sao.','radar']];
  rows.forEach(([name,desc,kind],i)=>{const y=112+i*112;g.fillStyle='#1b2548';g.fillRect(78,y,640,92);T(name,94,y+25,'#fff','bold 16px "Segoe UI", Arial, "DejaVu Sans", sans-serif');T(desc,94,y+48,'#b9c9ed','12px "Segoe UI", Arial, "DejaVu Sans", sans-serif');T(kind==='capsule'?'Đang có: '+P.capsules:'Đang có: '+P.radars,94,y+72,'#9fb0ff','12px "Segoe UI", Arial, "DejaVu Sans", sans-serif');btn(470,y+54,72,30,kind==='capsule'?'5 ngọc':'30 ngọc',()=>buyBulmaItem(kind,1),'#7a2b6a');btn(550,y+54,72,30,'x5',()=>buyBulmaItem(kind,5),'#7a2b6a')});}
@@ -1176,7 +1503,7 @@ function startTour(){if(P.q.i===14&&P.q.st!=='active')return;if(tour.on||enemies
  if(lvl.cup33){refSay('Vòng 1 • Frost!');return}refSay('Kính chào quý vị đến với Đại hội võ thuật lần thứ '+(P.q.i>=14?'22':is21?'21':'20')+'! Vòng 1: '+ENEMY[rounds[0]].n+'!');say('Vào sân võ! Chuẩn bị...')}
 function spawnRound(){const rounds=activeRounds(),k=rounds[tour.round-1],d=ENEMY[k],x=Math.min(RING.r-d.w-20,P.x+360),y=CFG.GROUND-d.h;
  const e=mkDuel(k,x,y,true);enemies.push(e);speak(e,'start');tour.phase='fight';refSay('Trận đấu bắt đầu!')}
-function tourEnd(){if(lvl.cup33){P.freezeT=0;projs=[];ref.l=0}tour.on=false;tour.phase='';P.duelCd=5;enemies=enemies.filter(e=>!e.tour);eprojs=[]}
+function tourEnd(){if(tour.watch43){comp=null;delete tour.watch43;delete tour.left43}if(lvl.cup33){P.freezeT=0;projs=[];ref.l=0}tour.on=false;tour.phase='';P.duelCd=5;enemies=enemies.filter(e=>!e.tour);eprojs=[]}
 function tourRoundWin(){if(!tour.on||tour.phase!=="fight")return;for(const x of enemies)if(x.tour)x.dead=true;enemies=enemies.filter(x=>!x.tour);eprojs=[];P.hp=maxHp();P.ki=maxKi();
  if(tour.round<3){tour.round++;tour.phase='prep';tour.timer=7;const rounds=activeRounds();refSay('Vòng '+(tour.round-1)+' kết thúc! Tiếp theo, vòng '+tour.round+': '+ENEMY[rounds[tour.round-1]].n+'!');say('Đã hồi đầy HP và Ki. Chuẩn bị!')}
  else if(lvl.cup33){
@@ -1250,7 +1577,7 @@ function restoreDrain(owner,dealt){
  owner.ki=Math.min(owner===P?maxKi():childStat('ki'),owner.ki+n)
 }
 function hurtEnemy(e,dm,pl,src,ignore=0){
-if(e.lord&&Math.random()<.05){e.dodge30=12;popup(e.x,e.y-10,'Né!','#ffd588');return}
+if((e.lord||e.cup33===3)&&Math.random()<.05){e.dodge30=12;popup(e.x,e.y-10,'Né!','#ffd588');return}
  if((e.floor13===2||e.arc&&e.arc<=2)&&!e.dead&&['kame','childKi','spirit'].includes(src)){popup(e.x,e.y-20,'Miễn chưởng • Hãy đấm!','#a9faff');return}
  if(pl&&src==='kame')dm*=1+gear('rayP');
  if(familyMatch){
@@ -1334,6 +1661,7 @@ function piccoloBossProgress(e){
  }
 }
 function kill(e,byKid=false){if(e.dead||!enemies.includes(e)||(lvl.id===ROOM_ID&&Date.now()>=roomState().end-30000))return;
+if(e.inv38)return defeat38(e);
 if(e.cup33){P.kills++;boom(e.x,e.y,e.color,28);tourRoundWin();return}
 if(e.lord){P.kills++;e.dead=true;eprojs=eprojs.filter(p=>p.owner!==e);relic29().won=true;boom(e.x,e.y,e.color,35);questKill(e);save();return say(QUESTS[P.q.i]===quest31&&P.q.st==='ready'?'Đã thắng Beerus • Về gặp Bulma nhận thưởng!':'Đã thắng Beerus • Đi qua cổng phải!')}drop29(e);
  if(e.floor13)return win13(e);if(e.copy){e.dead=true;eprojs=eprojs.filter(p=>p.owner!==e);boom(e.x,e.y,'#94ffeb',14);return}
@@ -1345,9 +1673,9 @@ if(e.lord){P.kills++;e.dead=true;eprojs=eprojs.filter(p=>p.owner!==e);relic29().
  if(e.guardBit36)P.army.guardsDown36=(P.army.guardsDown36||0)|e.guardBit36;
  P.kills++;if(e.zad)dropZ(e);else soulDrop(e);kameDrop(e);drop12(e);boom(e.x+e.w/2,e.y+e.h/2,e.color,18);
  const b=pts(),qi=P.q.i;const expGain=familyGain(e,byKid);P.power+=expGain;if(expGain)popup(e.x,e.y-28,'+'+expGain+' sức mạnh','#6ee7ff');
- const helper=!!kid()&&(byKid||e.sonD>0),r=Math.random();
+ const helper=!fused()&&!!kid()&&(byKid||e.sonD>0),r=Math.random();
  const chance=isBoss(e)?.5:Math.min(1,.5*(1+Math.max(gear('dropP'),helper?childGear('dropP'):0)));let v=0;if(!e.chief&&!e.raid&&!e.training&&r<chance)v=1+Math.floor(Math.random()*e.gold);if(r<.05)v=e.gold*4; if(e.type==='monk')v=Math.max(v,3400); // vàng hên xui
- if(v&&!isBoss(e))v+=Math.round(v*Math.max(gear('loot'),kid()&&(byKid||e.sonD>0)?childGear('loot'):0)); if(v){v=awardGold(v,helper);popup(e.x,e.y-12,'+'+v+' vàng','#ffd166')}
+ if(v&&!isBoss(e))v+=Math.round(v*Math.max(gear('loot'),helper?childGear('loot'):0)); if(v){v=awardGold(v,helper);popup(e.x,e.y-12,'+'+v+' vàng','#ffd166')}
  if(e.gemP&&Math.random()<e.gemP){const n=e.gem[0]+Math.floor(Math.random()*(e.gem[1]-e.gem[0]+1));P.gems+=n;popup(e.x,e.y-46,'+'+n+' ngọc','#ff9be6')} // ngọc: chỉ boss, hiếm
  if(P.dragonRadarUntil>Date.now()&&Math.random()<.01){const ball=1+Math.floor(Math.random()*7);if(!P.balls.includes(ball)){ballGot(ball);popup(e.x,e.y-64,'Máy dò tìm thấy Ngọc Rồng '+ball+' sao!','#ffb347')}else popup(e.x,e.y-64,'Máy dò phát hiện Ngọc Rồng trùng sao','#ffb347')}
  if(e.wb){P.wb[e.wb]={cd:300,map:null};wbNotify('Đã hạ '+e.n+'! Hồi sinh sau 5 phút')}
@@ -1361,7 +1689,9 @@ if(e.lord){P.kills++;e.dead=true;eprojs=eprojs.filter(p=>p.owner!==e);relic29().
 /* 5.3. Cập nhật chuyển động, AI, va chạm và trạng thái */
 function update(d,ds){
  if(lvl.floor13===6&&P.voyage.babidi?.won===6&&Date.now()>=P.voyage.babidi.due){dlg=ui=null;warp('hall',515);run13();save();say('Sáu boss đã hồi sinh!')}
- ds=ds===undefined?d/60:ds;ssTick(ds);
+ ds=ds===undefined?d/60:ds;
+ if(familyMatch)ssTick(ds);else clock43();
+ if(document.hidden)return;
  if(familyMatch){
   if(pressed('esc')){leaveFamilyMatch();keep();return}
   if(familyMatch.winner){keep();return}
@@ -1373,10 +1703,10 @@ function update(d,ds){
  expire19();if(change19){ui=dlg=null;control19(d,ds);keep();return}
  if(lvl&&lvl.id==='kingdom'&&P.q.i>=13)kingdomBossesTick();
  if(lvl.arc)spawnA();if(lvl.chief)spawn17();huntTick();treeTick();karinBeanTick();challengeUpdate(ds);
- if(P.duelCd>0)P.duelCd=Math.max(0,P.duelCd-ds);
- wbTick(ds);wbAlert.l=Math.max(0,wbAlert.l-ds*60);
- if(P.mk>0)P.mk=Math.max(0,P.mk-ds);if(P.mkCd>0)P.mkCd=Math.max(0,P.mkCd-ds);
- if(P.freezeT<1e-7)P.freezeT=0;if(P.freezeT>0&&!((lvl.id==='squad19'||lvl.cup33||lvl.floor13===3)&&(ui||dlg)))P.freezeT=Math.max(0,P.freezeT-ds);if(P.slowT>0)P.slowT=Math.max(0,P.slowT-ds);
+
+ wbTick(0);tick38();wbAlert.l=Math.max(0,wbAlert.l-ds*60);
+
+ if(P.freezeT<1e-7)P.freezeT=0;if(P.freezeT>0&&!((skillMap39()||lvl.cup33||lvl.floor13===3)&&(ui||dlg)))P.freezeT=Math.max(0,P.freezeT-ds);if(P.slowT>0)P.slowT=Math.max(0,P.slowT-ds);
  if(P.armyCd>0){
   P.armyCd=Math.max(0,P.armyCd-ds);
   if(P.armyCd===0){
@@ -1395,7 +1725,7 @@ function update(d,ds){
  if(dlg){if(pressed('talk')){dlg.btns?(dlg.noKey||pick(dlg.btns[0])):closeDlg()}else if(!dlg.btns&&(pressed('jump')||pressed('atk')))closeDlg();msgT=Math.max(0,msgT-d);keep();return}
  if(scene){sceneUpdate(ds);msgT=Math.max(0,msgT-d);keep();return}
  if(ui){msgT=Math.max(0,msgT-d);keep();return}
- if(lvl.id==='rift20'&&tick20(d)){keep();return}if(lvl.id==='squad19'&&stepSkills19(ds)){keep();return}
+ if((lvl.id==='rift20'||lvl.id===P.invasion38.map)&&tick20(d)){keep();return}if(skillMap39()&&stepSkills19(ds)){keep();return}
  stepCombat(d,ds)
 }
 function stepCombat(d,ds){
@@ -1415,8 +1745,9 @@ function stepCombat(d,ds){
  if(!fz&&!P.fly&&pressed('down')&&onLedge()){P.y+=4;P.vy=1}
  if(!swim17()&&!fz&&!P.fly&&pressed('jump')&&P.jumps<CFG.JUMPS){P.vy=-CFG.JUMP;P.jumps++;boom(P.x+14,P.y+P.h,'#cfe8ff',4)}
  const pl=P.sk.punch,pc2=kCost(SK.punch.ki[pl-1]);
- if(!fz&&down('atk')&&P.atk<=0&&P.ki>=pc2){P.atk=SK.punch.cd*(P.mk>0?MK.slow:1);atkId++;P.ki-=pc2;P.pd=Math.round(atk()*SK.punch.mult[pl-1]*(1+gear('punchP')))}
- if(P.kcd>0){P.kcd=Math.max(0,P.kcd-60*ds);if(P.kcd<1e-6)P.kcd=0}
+ if(familyMatch&&P.punchWait42>0)P.punchWait42=Math.max(0,P.punchWait42-d);
+ if(!fz&&down('atk')&&!P.punchWait42&&P.atk<=0&&P.ki>=pc2){P.atk=SK.punch.cd*(P.mk>0?MK.slow:1);atkId++;P.ki-=pc2;P.pd=Math.round(atk()*SK.punch.mult[pl-1]*(1+gear('punchP')))}
+ if(familyMatch&&P.kcd>0){P.kcd=Math.max(0,P.kcd-60*ds);if(P.kcd<1e-6)P.kcd=0}
  if(!fz&&pressed('kame')&&P.sk.kame>0&&P.kcd<=0){const kl=P.sk.kame,kc=kCost(SK.kame.ki[kl-1]);
   if(P.ki+1e-7>=kc){P.ki=Math.max(0,P.ki-kc);P.castLevel=kl;P.kcd=kameCD(kl);P.castAnim=18;P.darkLaunch=darkCast();projs.push({dark:P.darkLaunch,x:P.x+14+P.face*(P.mk>0?34:20),start:P.x+14,lv:kl,r:kameRadius(kl),y:P.y+(P.mk>0?2:22),vx:P.face*9,l:80,dmg:Math.round(atk()*SK.kame.mult[kl-1])})}else say('Cần tối thiểu '+kc+' ki!')}
  if(P.fly){const tv=fz?0:down('jump')?-4.5*spd()/CFG.SPEED:down('down')?4.5*spd()/CFG.SPEED:0;P.vy+=(tv-P.vy)*Math.min(1,.25*d);P.jumps=0}else P.vy+=CFG.GRAVITY*d;
@@ -1434,7 +1765,7 @@ function stepCombat(d,ds){
  else if(P.x<30){const t=portal('L');if(t>=0){const gm=lvl.gL&&lvl.gL();if(gm){say(gm);P.x=120}else goLevel(t)}}
  if(!P.fly&&!pool17())for(const p of platforms()){const f=P.y+P.h,of=oy+P.h;
   if(P.vy>=0&&of<=p.y+2&&f>=p.y&&P.x+P.w>p.x&&P.x<p.x+p.w){if(P.vy>5){art.motion.land=10;boom(P.x+14,p.y-3,'#efd7ac',P.mk>0?12:5);if(P.mk>0)art.motion.shake=3}P.y=p.y-P.h;P.vy=0;P.jumps=0}}
- if(P.atk>0)P.atk-=d;if(P.castAnim>0)P.castAnim=Math.max(0,P.castAnim-d);if(P.ivt>0)P.ivt-=d;
+ if(familyMatch&&P.atk>0)P.atk-=d;if(P.castAnim>0)P.castAnim=Math.max(0,P.castAnim-d);if(P.ivt>0)P.ivt-=d;
  P.ki=Math.min(maxKi(),P.ki+CFG.KI_REGEN/60*d);
  projs.forEach(p=>{
   const previous=p.l===80?p.start:p.x;
@@ -1505,7 +1836,7 @@ function stepCombat(d,ds){
   else if(e.type==='runner'){}else if(chase){if(e.chief)e.aggro=9999;else if(e.training)e.aggro=9999;else if(e.raid)e.aggro=9999;else if(e.wb||e.sb||e.tamporiBoss||e.drumBoss||e.piccoloBoss||e.type==='monk')e.aggro-=d;else if(!e.duel){e.aggro-=d;if(Math.abs(e.x-e.x0)>520||Math.abs(P.x-e.x)>700)e.aggro=0}
    if(e.raid||e.chief){const dx=P.x+14-e.x-e.w/2;e.x+=Math.sign(dx)*Math.min(Math.max(0,Math.abs(dx)-(e.arc?e.w*.5+3:e.form20?e.w*.5+10:e.team19?e.w*.5-3:e.lord?e.w*.5-6:e.chief?e.w*.5+8:e.w*.4)),e.speed*d)}else if(e.copy){const to=Math.min(RING.r-e.w,Math.max(RING.l,P.x+e.offset))-e.x;e.x+=Math.sign(to)*Math.min(Math.abs(to),e.speed*d)}
    else if(e.gun){const ax=Math.abs(P.x-e.x),sg=Math.sign(P.x-e.x);if(ax>340)e.x+=sg*e.speed*d;else if(ax<220)e.x-=sg*e.speed*.8*d} // giữ khoảng cách để bắn
-   else if(e.childFocus>0&&kid()?.mode===3&&comp&&!kid().trip&&!kid().rest&&!e.duel){e.childFocus-=d;e.aggro=Math.max(120,e.aggro);const dx=comp.x-e.x-e.w/2;if(Math.abs(dx)>18)e.x+=Math.sign(dx)*e.speed*d}
+   else if(!watching43()&&e.childFocus>0&&kid()?.mode===3&&comp&&!kid().trip&&!kid().rest&&!e.duel){e.childFocus-=d;e.aggro=Math.max(120,e.aggro);const dx=comp.x-e.x-e.w/2;if(Math.abs(dx)>18)e.x+=Math.sign(dx)*e.speed*d}
    else if(Math.abs(P.x-e.x)>6)e.x+=Math.sign(P.x-e.x)*e.speed*(e.duel?1:1.15)*(e.story==='blue'&&P.freezeT>0?1.35:1)*d}
   else if(wildlife.has(e.type))wildStep(e,d);
   else{const dx=e.x0-e.x;if(Math.abs(dx)>4)e.x+=Math.sign(dx)*e.speed*d;else{if(!e.chief&&e.hp<e.mhp){e.hp=e.mhp;e.sonD=e.fatherD=0;}e.x+=e.wv*.4*d;if(Math.abs(e.x-e.x0)>30)e.wv*=-1}}
@@ -2633,7 +2964,7 @@ const art=(()=>{
     journal.tx(cd>0?(cd>59?fmt(cd):cd>9?Math.ceil(cd)+'s':cd.toFixed(1)+'s'):P.ki<cost?'Thiếu KI':'Sẵn sàng',x+7,y+27,10,color,'left',sw-18);
     rect(x+7,y+30,(sw-19)*Math.max(0,1-Math.max(0,cd)/full),2,color)
    })
-  }else for(const b of btns){
+  }else if(!ui&&!dlg&&!scene)for(const b of btns){
    if(b.c&&!b.c())continue;
    let cd=b.k==='fusion'?time12():b.k==='ss'?(P.ssTime||P.ssRest):b.k==='kai'?remain('rest'):b.k==='orb'?remain('orb'):b.k==='superK'?P.superCD:b.k==='kame'?P.kcd/60:b.k==='monkey'?P.mkCd:b.k==='atk'?P.atk/60:0;
    if(cd>0){oval(b.x,b.y,30,30,'#141d35bf');T(cd>=10?Math.ceil(cd)+'s':cd.toFixed(1)+'s',b.x,b.y+5,'#ffe7ad','bold 14px system-ui','center')}
@@ -4533,7 +4864,7 @@ function trainHud(top=148){const L=[],t=P.tb;
  if(P.ssTime||P.ssRest)L.push([(P.ssTime?'Siêu Xayda '+(forms29[ssRank()-4]||ssRank())+' • ':'Hồi Siêu Saiyan • ')+fmt(Math.ceil(P.ssTime||P.ssRest)),P.ssTime?'#ffec54':'#9fb0ff']);
  if(lvl.id==='orbit'&&waitNorth())L.push(['Thách đấu lại sau '+waitNorth()+' giây','#ffdc83']);
  if(P.kai)L.push(['Kaioken '+P.kai+' • −'+P.kai+'% HP/s','#ff7878']);if(lvl.envName)L.push([envText(),immune()?'#7CFC9A':'#9fd8ff']);
- if(P.freezeT>0&&lvl.id!=='squad19')L.push([ (lvl.cup33?'Choáng ':lvl.floor13===3?'Hóa đá ':'Bị thôi miên! Đứng hình ')+P.freezeT.toFixed(1)+'s','#c77dff']);
+ if(P.freezeT>0&&!skillMap39())L.push([ (lvl.cup33?'Choáng ':lvl.floor13===3?'Hóa đá ':'Bị thôi miên! Đứng hình ')+P.freezeT.toFixed(1)+'s','#c77dff']);
  if(P.slowT>0)L.push(['Bị quấn chặt: chậm '+P.slowT.toFixed(1)+'s','#ffb37a']);
  if(P.eq.train)L.push(['Áo cấp '+t.tier+' • '+fmt(t.acc+t.buff)+'/'+fmt(training().max),'#ffb86b']);else if(t.buff>0)L.push(['Buff áo cấp '+P.tb.tier+' còn '+fmt(t.buff),'#7CFC9A']);
  if(P.mk>0)L.push(['Khỉ khổng lồ  •  '+fmt(P.mk),'#ffe391']);
@@ -4722,7 +5053,7 @@ const journal=(()=>{
    if(on)box(x+6,57,120,3,gold,1);
    zone(x,19,132,40,()=>open(mode))
   });
-  tx('19.37',701,43,12,muted,right);action(729,21,43,34,'×',()=>ui=null,'',21);line(25,64,775,64,edge)
+  tx('19.47',701,43,12,muted,right);action(729,21,43,34,'×',()=>ui=null,'',21);line(25,64,775,64,edge)
  }
  function dock(){
   tabs.forEach(([mode,label,key,k],i)=>{
@@ -4770,9 +5101,9 @@ Object.assign(places,{cup33:[507,289,'Liên Vũ Trụ','dojo'],galaxy29:[285,289
    for(const [a,b] of edges){const v=a===u?b:b===u?a:null;if(v&&!seen.has(v)){seen.add(v);queue.push([...q,v])}}
   }return []
  }
- const npcMap={lord29:'grove29',bulma:'city',guide13:'hall',trunk:'city',dende:'bay17',o7:'vil',c10:'map5',hatmit:'hatmit'};
+ const npcMap={uru:'uru',lord29:'grove29',bulma:'city',guide13:'hall',trunk:'city',dende:'bay17',o7:'vil',c10:'map5',hatmit:'hatmit'};
  function target(){
-  const i=P.q.i,Q=QUESTS[i];if(!Q)return null;if(Q.npc==='lord29')return P.q.st==='active'?'cup33':'grove29';if(Q.npc==='bulma')return P.q.st==='active'?'grove29':'city';if(Q.npc==='guide13')return 'hall';if(Q.npc==='trunk')return P.q.st==='active'?Q.map:'city';
+  const i=P.q.i,Q=QUESTS[i];if(!Q)return null;if(Q===mission38)return P.q.st==='active'&&P.invasion38.map||'uru';if(Q.npc==='lord29')return P.q.st==='active'?'cup33':'grove29';if(Q.npc==='bulma')return P.q.st==='active'?'grove29':'city';if(Q.npc==='guide13')return 'hall';if(Q.npc==='trunk')return P.q.st==='active'?Q.map:'city';
   if(Q===namekRescue&&P.q.st==='active')return Q.goals[rescueStep()]?.map||'map5';
   if(i===19&&P.q.st==='active')return 'rift20';if(i===18&&P.q.st==='active')return 'squad19';if(P.q.st!=='active')return npcMap[Q.npc];
   if(i===8)return lvl.id!=='uru'&&!isArmyMap(lvl)&&!P.army.white?'uru':!P.army.white?'ice':!P.army.orange?'desert':!P.army.purple?'garden':!P.army.blue?'cave':'hq';
@@ -4807,6 +5138,7 @@ Object.assign(places,{cup33:[507,289,'Liên Vũ Trụ','dojo'],galaxy29:[285,289
  function world(){
   frame();if(!places[focus])focus=lvl.floor13?'hall':lvl.id;
   const space=LEVELS[LV(focus)]?.alien;
+  if(P.invasion38.map)action(245,382,100,28,'!  Fide',()=>focus=P.invasion38.map,'',12);
   action(351,382,187,28,space?'‹ Bản đồ Trái Đất':P.q.i>=20?'Namek và Zadat ›':'Hành tinh Namek ›',()=>focus=space?'base17':'bay17','main');
   const l=LEVELS[LV(focus)],goal=target(),pathIds=route(focus),reason=lock(focus),here=focus===lvl.id;
   g.save();rr(25,74,521,299,11);g.clip();box(25,74,521,299,gradient(74,299,'#14516b','#113448'),0);
@@ -4831,6 +5163,7 @@ Object.assign(places,{cup33:[507,289,'Liên Vũ Trụ','dojo'],galaxy29:[285,289
    if(now)circle(x,y,22,'#21ffd32b',teal,2);
    circle(x,y,15,sel?'#6a4a2f':'#13304a',col,sel?2.7:1.4);
    landmark(k,x,y,.81);
+   if(id===P.invasion38.map){circle(x,y,18,'#ff440f20','#ff584a',2);circle(x+14,y-12,10,'#c01d24','#ffda99',1.5);tx('!',x+14,y-7,15,white,mid)}
    if(locked){circle(x+12,y-10,8,ink);symbol('lock',x+12,y-10,14,muted)}
    if(kid()?.trip?.map===id){box(x-15,y-22,30,14,'#ffbfe3',5);tx('Con',x,y-12,10,ink,mid)}
    if(goal===id){circle(x-14,y-12,9,'#ffbe4c',ink);tx('!',x-14,y-7,14,ink,mid)}
@@ -4848,7 +5181,7 @@ Object.assign(places,{cup33:[507,289,'Liên Vũ Trụ','dojo'],galaxy29:[285,289
   tx(here?'ĐANG Ở ĐÂY':reason?'ĐIỀU KIỆN VÀO':focus===goal?'MỤC TIÊU':'ĐIỂM ĐẾN',568,171,10,here?teal:reason?red:gold);
   tx(l.name.replace(/^Map (\d+) - /,'$1 · '),568,192,15,white,'left',193,700);
   tx((l.cup33?'Sau NV27':l.realm?['','Sau NV26','Bố học God','Thắng Beerus'][l.realm]:l.holy?'Sau NV 25':l.id==='inferno'?'Sau NV 24':l.zad||l.arc?'Sau NV 20':['rift20','hall20'].includes(l.id)?'Nhiệm vụ 20':l.id==='squad19'?'Nhiệm vụ 19':l.sector?'Sau NV 17':l.beyond?'Sau NV 16':l.id==='farm'?'Sau NV 15':l.id==='wilds'?'Sau NV 16':'Cần '+number(l.req)+' SM')+'   •   Capsule ×'+P.capsules,568,212,11,muted,'left',192);
-  const explain=l.cup33?'Whis đưa đến võ đài. Đăng ký và trở về qua Trọng tài.':l.realm?(reason||['','Bắc Kaio sau NV26 • Hồn God','Tổ Sư sau khi bố học God • Whis và Beerus','Cổng phải sau khi thắng Beerus • Hồn Blue'][l.realm]):l.holy?'Gặp Kaioshin tại Đại hội sau NV25. Ông Tổ sư bán đồ và ép sao.':focus==='hall'&&P.q.i>=24?'Kaioshin ở bên phải Trọng tài. Gặp thần để vào tháp Babidi.':focus==='city'&&QUESTS[P.q.i]?.npc==='trunk'?trunkHint:l.arc&&!reason?hintA():l.id==='bay17'&&P.q.i>=18?'Dende ở bên phải phi thuyền. Đi tàu tại Trụ sở Capsule để đến đây.':l.alien&&P.q.i>=17?(lvl.alien?l.route:'Đi tàu tại Trụ sở Capsule, bên phải Đô thị.'):lvl.beyond&&!l.beyond?beyondReturn():reason||hints[focus]||l.envName||'Đi qua cổng nối các khu vực trên bản đồ.';
+  const explain=focus===P.invasion38.map?'Fide chiếm đóng giữa map. '+status38():l.cup33?'Whis đưa đến võ đài. Đăng ký và trở về qua Trọng tài.':l.realm?(reason||['','Bắc Kaio sau NV26 • Hồn God','Tổ Sư sau khi bố học God • Whis và Beerus','Cổng phải sau khi thắng Beerus • Hồn Blue'][l.realm]):l.holy?'Gặp Kaioshin tại Đại hội sau NV25. Ông Tổ sư bán đồ và ép sao.':focus==='hall'&&P.q.i>=24?'Kaioshin ở bên phải Trọng tài. Gặp thần để vào tháp Babidi.':focus==='city'&&QUESTS[P.q.i]?.npc==='trunk'?trunkHint:l.arc&&!reason?hintA():l.id==='bay17'&&P.q.i>=18?'Dende ở bên phải phi thuyền. Đi tàu tại Trụ sở Capsule để đến đây.':l.alien&&P.q.i>=17?(lvl.alien?l.route:'Đi tàu tại Trụ sở Capsule, bên phải Đô thị.'):lvl.beyond&&!l.beyond?beyondReturn():reason||hints[focus]||l.envName||'Đi qua cổng nối các khu vực trên bản đồ.';
   wrap(explain,568,235,192,12,reason?red:white,3,16);
   line(568,277,761,277,edge);
   const next=pathIds[1];
@@ -4999,7 +5332,7 @@ const relic=relic29();
   action(557,362,204,37,item.label,()=>{item.fn();if(item.category===1)selected=item.id},item.wear?'active':'main',14)
  }
  function title(i){return i===7?'Đại hội võ thuật lần thứ 20':QUESTS[i].title}
- const areas=['map1','map1','map2','map3','map4','map5','map6','hall','uru','hatmit','karinTower','hall','kingdom','skyTemple','hall','farm','wilds','kiwi17','squad19','rift20','northA','passA','ghostA','ringA','hall','hall','grove29','cup33'];
+ const areas=['map1','map1','map2','map3','map4','map5','map6','hall','uru','hatmit','karinTower','hall','kingdom','skyTemple','hall','farm','wilds','kiwi17','squad19','rift20','northA','passA','ghostA','ringA','hall','hall','grove29','cup33','uru'];
  function quests(){
   frame();
   const qi=P.q.i,q=QUESTS[quest],now=quest===qi,past=quest<qi,future=quest>qi,active=now&&P.q.st==='active',ready=now&&P.q.st==='ready';
@@ -5037,6 +5370,7 @@ const relic=relic29();
   if(active&&quest===13)info=P.flags.popo?'Popo đã chịu thua. Gặp Thượng Đế Kami ở giữa Thần điện.':'Bay lên từ trụ giữa Tháp Karin. Chọn Thách đấu khi gặp Popo trên Thần điện.';
   if(active&&quest===10)info=P.karin.assassin?'Bay lên theo trụ cuối Rừng Karin để gặp và thách đấu Mèo Karin.':'Đến Rừng Karin thách đấu Tàu 77 để mở lối lên tháp.';
   if(active&&quest===12)info=P.piccolo.tampori&&P.piccolo.drum?'Piccolo đã xuất hiện! Đánh bại hắn tại Vương quốc.':'Tại Vương quốc, hạ Tambori và Drum để gọi Piccolo. Đã thắng '+(+P.piccolo.tampori + +P.piccolo.drum)+'/2.';
+  if(q===mission38&&active)info=status38()+'. '+(P.invasion38.map?'Tới giữa map có dấu đỏ. Hạ đủ 8 tướng để gọi Fide Vàng.':'Chờ tin báo trên màn hình chính.');
   wrap(info,337,195,420,12,white,3,16);
   if(q===mission19||q===mission20)q.goals.forEach((obj,j)=>{
  const ok=completed||active&&P.q.c[j],x=345+j%3*137,y=246+Math.floor(j/3)*26;
@@ -5450,6 +5784,13 @@ function bossNews23(){
   if(!groups.has(id))groups.set(id,[]);
   groups.get(id).push(ENEMY['wb_'+k].n.replace('Người ',''))
  }
+ const raid=P.invasion38;
+ if(raid.map&&(!groups.size||Math.floor(Date.now()/4e3)%2===0)){
+  journal.box(305,10,345,31,'#331627f5',9,'#ff7658');
+  journal.tx('!  FIDE',319,30,12,'#ffcf70');
+  journal.tx(status38(),375,30,12,'#fff3df','left',264);
+  zone(305,10,345,31,()=>journal.open('world',raid.map));return
+ }
  if(!groups.size)return;
  const [id,names]=[...groups][Math.floor(Date.now()/4000)%groups.size];
  const {box,tx}=journal;
@@ -5469,7 +5810,11 @@ function draw(){
  if(familyMatch){
   art.finish();drawCloud();art.speedLines();if(P.kai&&ssRank()!==5)redFlame();drawPlayer();drawOrb();drawFamily();art.swingFX();drawSuper();
  }else{
- drawNpcs();blinkFX();watchers();if(shift20)transform20();if(lvl.id==='squad19')bench19();const attacking171=lvl.chief&&enemies.find(v=>v.chief&&v.animAtk>0&&!v.dead);enemies.forEach(v=>{if(v!==attacking171)drawEnemy(v)});art.finish();drawCloud();art.speedLines();if(P.kai&&ssRank()!==5)redFlame();drawPlayer();if(attacking171)drawEnemy(attacking171);drawOrb();if(!change19)drawFamily();if(lvl.id==='squad19')effects19();art.swingFX();drawSuper();if(lvl.id==="bay17")foam17();
+ if(lvl.id===P.invasion38.map){
+  const a=live20()?.target20;
+  if(a){ink17(a.x-36,0,72,380,'#ff244337');ink17(a.x-2,0,4,380,'#ffeb9a');oval17(a.x,377,40,6,'#ff3c24','#fff')}
+ }
+ drawNpcs();blinkFX();watchers();if(shift20)transform20();if(lvl.id==='squad19')bench19();const attacking171=lvl.chief&&enemies.find(v=>v.chief&&v.animAtk>0&&!v.dead);enemies.forEach(v=>{if(v!==attacking171)drawEnemy(v)});art.finish();drawCloud();art.speedLines();if(P.kai&&ssRank()!==5)redFlame();drawPlayer();if(attacking171)drawEnemy(attacking171);drawOrb();if(!change19)drawFamily();if(skillMap39())effects19();art.swingFX();drawSuper();if(lvl.id==="bay17")foam17();
  }
  projs.forEach(p=>art.projectile(p,true));art.bursts();
  parts.forEach(q=>{g.globalAlpha=q.l/30;g.fillStyle=q.c;g.fillRect(q.x,q.y,4,4)});g.globalAlpha=1;
@@ -5488,7 +5833,7 @@ function draw(){
  const routeTop=hidden23.has('vitals')?10:93;
  if(!hidden23.has('route')){
  const Q=QUESTS[P.q.i],q=P.q;
- const qn=Q?QN[Q.npc]:'';const rem198=roomState().end-Date.now();const qt=Q===cupQuest?'NV28 • '+(q.st==='ready'?'Trả nhiệm vụ tại Beerus':q.st==='new'?'Gặp Beerus nhận nhiệm vụ':lvl.cup33?tour.on?'Đánh thắng 3 vòng':'Đăng ký tại Trọng tài':'Gặp Whis tại Nhà Thần Hủy Diệt'):lvl.cup33?'Gặp Trọng tài để trở về':Q===quest31&&(!lvl.realm||lvl.realm===2&&q.st==='ready')?(q.st==='active'?'NV27 • Nhà Thần Hủy Diệt • Beerus 0/1':'NV27 • Bulma tại Đô Thị Thành Phố • '+(q.st==='new'?'Nhận nhiệm vụ':'Nhận thưởng')):lvl.realm?hint29():lvl.floor13?hint13():lvl.id==='inferno'?hintSS3():lvl.id===ROOM_ID?(rem198>30000?'Luyện tập  '+roomTime(rem198-30000)+'   •   Sức mạnh ×6':'Về Thần điện sau  '+roomTime(rem198)):Q?.npc==='guide13'&&!lvl.zad?hud14(q,Q):Q?.npc==='trunk'&&!lvl.zad?hud197(q,Q):(lvl.arc||lvl.id==='base17'&&q.i>=20)?hintA():lvl.zad?'Bí Kíp Tu Luyện  '+P.manuals+'/999   •   '+(P.instant?'Đã học Dịch Chuyển Tức Thời':P.manuals===999?'Gặp Sư phụ ở Zadat 2':'Tỉ lệ rơi '+lvl.rate*100+'%'):q.i===19&&q.st==='active'?'NV20 • Namek 6 • Frieza '+q.c.filter(Boolean).length+'/4':q.i===18&&q.st==='active'?'NV19 • Namek 5 • '+q.c.filter(Boolean).length+'/5 • Hạ '+Q.goals[q.c.findIndex(x=>!x)]?.l:Q===namekRescue&&q.st!=='new'?rescueHint():!Q&&!P.superKnown?(P.stones===10?'Đủ 10 Đá Kame • Gặp Kami tại Thần điện':'Đá Kame '+P.stones+'/10 • Hạ Anh tu sĩ ở Vùng đất xa xưa'):!Q&&q.i>=24?'Đã hoàn thành 27 nhiệm vụ • Có thể săn lại Android và Xên':!Q?'Đã xong cốt truyện hiện có':q.st==='new'?'NV'+(q.i+1)+': gặp '+qn+(Q.npc==='dende'?' (Namek 1)':Q.npc==='c10'?' (Map 5)':Q.npc==='hatmit'?' (bên trái làng Uru)':' (làng)')+' để nhận':q.st==='active'?'NV'+(q.i+1)+' '+((q.i===7)?'Đại hội võ thuật 20':Q.title)+': '+progress():'NV'+(q.i+1)+' xong! Về gặp '+qn;
+ const qn=Q?QN[Q.npc]:'';const rem198=roomState().end-Date.now();const qt=Q===mission38?'NV29 • '+(q.st==='active'?status38():q.st==='new'?'Gặp Uru tại Làng Uru':'Về Làng Uru nhận thưởng'):Q===cupQuest?'NV28 • '+(q.st==='ready'?'Trả nhiệm vụ tại Beerus':q.st==='new'?'Gặp Beerus nhận nhiệm vụ':lvl.cup33?tour.on?'Đánh thắng 3 vòng':'Đăng ký tại Trọng tài':'Gặp Whis tại Nhà Thần Hủy Diệt'):lvl.cup33?'Gặp Trọng tài để trở về':Q===quest31&&(!lvl.realm||lvl.realm===2&&q.st==='ready')?(q.st==='active'?'NV27 • Nhà Thần Hủy Diệt • Beerus 0/1':'NV27 • Bulma tại Đô Thị Thành Phố • '+(q.st==='new'?'Nhận nhiệm vụ':'Nhận thưởng')):lvl.realm?hint29():lvl.floor13?hint13():lvl.id==='inferno'?hintSS3():lvl.id===ROOM_ID?(rem198>30000?'Luyện tập  '+roomTime(rem198-30000)+'   •   Sức mạnh ×6':'Về Thần điện sau  '+roomTime(rem198)):Q?.npc==='guide13'&&!lvl.zad?hud14(q,Q):Q?.npc==='trunk'&&!lvl.zad?hud197(q,Q):(lvl.arc||lvl.id==='base17'&&q.i>=20)?hintA():lvl.zad?'Bí Kíp Tu Luyện  '+P.manuals+'/999   •   '+(P.instant?'Đã học Dịch Chuyển Tức Thời':P.manuals===999?'Gặp Sư phụ ở Zadat 2':'Tỉ lệ rơi '+lvl.rate*100+'%'):q.i===19&&q.st==='active'?'NV20 • Namek 6 • Frieza '+q.c.filter(Boolean).length+'/4':q.i===18&&q.st==='active'?'NV19 • Namek 5 • '+q.c.filter(Boolean).length+'/5 • Hạ '+Q.goals[q.c.findIndex(x=>!x)]?.l:Q===namekRescue&&q.st!=='new'?rescueHint():!Q&&!P.superKnown?(P.stones===10?'Đủ 10 Đá Kame • Gặp Kami tại Thần điện':'Đá Kame '+P.stones+'/10 • Hạ Anh tu sĩ ở Vùng đất xa xưa'):!Q&&q.i>=24?'Đã xong NV29 • '+status38():!Q?'Đã xong cốt truyện hiện có':q.st==='new'?'NV'+(q.i+1)+': gặp '+qn+(Q.npc==='dende'?' (Namek 1)':Q.npc==='c10'?' (Map 5)':Q.npc==='hatmit'?' (bên trái làng Uru)':' (làng)')+' để nhận':q.st==='active'?'NV'+(q.i+1)+' '+((q.i===7)?'Đại hội võ thuật 20':Q.title)+': '+progress():'NV'+(q.i+1)+' xong! Về gặp '+qn;
  const mapInfo=lvl.realm?lvl.name:lvl.route?route17():lvl.beyond?lvl.name+'   •   '+lvl.route:frontier()?lvl.name+'   •   '+(P.hunt.due?huntInfo():lvl.id==='farm'?(P.q.i<16?'← Hoang sơ cần NV 16':'← Hoang sơ')+'    → Rừng Karin':'→ Đồng quê'):lvl.id==='karinForest'?'Rừng Karin    ← Đồng quê'+(P.q.i<15?' (NV 15)':'')+'    → Bà Hạt Mít':lvl.name+(portal('L')>=0?'   ← '+LEVELS[portal('L')].req:'')+(portal('R')>=0?'   → '+LEVELS[portal('R')].req:'')+(portal('L')>=0||portal('R')>=0?' SM':'');
  for(const [i,text] of [qt,mapInfo].entries()){
   const y=routeTop+i*25;
@@ -5514,9 +5859,9 @@ function draw(){
  }else lines[0]=msg;
  g.fillStyle='#fff';lines.forEach((v,i)=>{g.strokeText(v.trim(),W/2,168+i*20,W-32);g.fillText(v.trim(),W/2,168+i*20,W-32)});g.globalAlpha=1}
  if(wbAlert.l>0&&!ui&&!dlg&&!wbAlert.t.startsWith('⚠')&&!(hidden23.has('boss')&&wbAlert.t.endsWith('Hồi sinh sau 5 phút'))){g.globalAlpha=Math.min(1,wbAlert.l/40);journal.box(187,350,426,26,'#0d192eec',8,'#a15d55');journal.tx(wbAlert.t,400,368,12,'#ffce95','center',405);g.globalAlpha=1}
- if(isTouch)btns.forEach(b=>{if(b.c&&!b.c())return;const on=Object.values(touch).includes(b.k);g.globalAlpha=on?.7:.45;g.fillStyle='#10172e';g.beginPath();g.arc(b.x,b.y,32,0,6.28);g.fill();g.globalAlpha=1;T(b.t,b.x,b.y+8,'#fff','24px "Segoe UI", Arial, "DejaVu Sans", sans-serif','center')});
+ if(isTouch)paint47();
  else if(!hidden23.has('guide')){g.fillStyle='#081329df';g.fillRect(0,426,W,24);T('AD Chạy   ·   W Nhảy · S Xuống   ·   J Đấm   ·   L Kame   ·   F Bay   ·   H Cơm · N Đậu · E Nói   ·   M Bản đồ   ·   B Túi   ·   Q Nhiệm vụ   ·   C Chỉ số',400,442,'#ffedc9','11px "Segoe UI", Arial, "DejaVu Sans", sans-serif','center')}
- art.hud();familyHud();blinkHUD();if(lvl.id==='rift20'&&!dlg&&!ui)hud20();if(lvl.id==='squad19'&&!dlg&&!ui)hud19();if(dlg?.wish19)vision19(); if(scene)drawScene();display23();
+ art.hud();familyHud();blinkHUD();if(lvl.id==='rift20'&&!dlg&&!ui)hud20();if(skillMap39()&&!dlg&&!ui)hud19();if(dlg?.wish19)vision19(); if(scene)drawScene();display23();
  if(ui==='forge17')smithPanel();else if(ui==='chi')chiShop();else if(ui==='child')childPanel();else if(ui==='winter'||(ui==='gshop'&&gvend==='c10'))journal.masterShop();else if(ui==='world')journal.world();else if(ui==='quests')journal.quests();else if(ui==='bag')drawBag();else if(ui==='stats')drawStats();else if(ui==='cosmicShop')drawCosmicShop();else if(ui==='kamiShop')drawKamiShop();else if(ui==='shop')drawShop();else if(ui==='gshop')drawGShop();else if(ui==='tree')drawTree();else if(ui==='charms')drawCharmShop();else if(ui==='bulmaShop')drawBulmaShop();else if(ui==='capsuleMap')drawCapsuleMap();
  if(ui&&!dlg&&msgT>0){g.fillStyle='#111c3a';g.fillRect(60,427,680,22);g.textAlign='center';g.font='bold 13px "Segoe UI", Arial, "DejaVu Sans", sans-serif';g.fillStyle='#ffe59d';g.fillText(msg,W/2,443,660)}
  if(dlg)drawDlg();
@@ -5831,12 +6176,7 @@ function tripGate(from,to){
 function travelTick(c,a,ds){
  const j=c.trip,home=c.mode===4,seen=j.map===lvl.id;
  a.t+=ds*3;a.running=false;a.x=j.x;a.y=j.y;a.form=0;
- if(c.rest){
-  c.rest=Math.max(0,c.rest-ds);
-  if(c.rest>1e-7)return;
-  c.rest=0;c.hp=childStat('hp');c.ki=childStat('ki');j.home=home;a.iv=2;
-  say(home?'Con đã hồi sinh và ở lại với Chi Chi.':'Con đã hồi sinh bên Chi Chi và đang đi tìm bố!');save()
- }
+ if(c.rest)return;
  if(home&&j.home){
   a.face=-1;c.hp=Math.min(childStat('hp'),c.hp+childStat('hp')*.1*ds);c.ki=Math.min(childStat('ki'),c.ki+childStat('ki')*.1*ds);return
  }
@@ -5888,19 +6228,24 @@ function riceTick(c,a,ds){
  }
 }
 function feed152(){if(!P.beans.length)return;eat();ui=null}
+function fallen43(c){
+ c.hp=0;c.rest=12;c.mk=0;c.ki=0;c.trip=homeTrip();if(c.mode===2)c.mode=0
+}
+function watching43(){return !!(tour.on&&tour.watch43)}
 function kidDamage(raw,pierce=false,source=null){
+ if(watching43())return;
  const c=kid(),a=comp;if(!c||!a||a.iv>0||c.rest||c.trip)return;
  const base=pierce?Math.ceil(raw):afterArmor(raw,childDR(),childDef199(),c.eq.ct);
  const n=discipleBuff(source)?Math.max(1,Math.round(base*.8)):base;
  c.hp=Math.max(0,c.hp-n);a.iv=.75;popup(a.x,a.y-size13(c,a).h,'−'+n,'#ff8585');
  if(!c.hp){
-  boom(a.x,a.y-15,'#ffe5a4',20);c.rest=12;c.mk=0;c.ki=0;c.trip=homeTrip();if(c.mode===2)c.mode=0;
+  boom(a.x,a.y-15,'#ffe5a4',20);fallen43(c);
   a.x=c.trip.x;a.y=c.trip.y;a.fire=a.threat=a.mark=null;a.cast=a.hit=a.talk=a.vy=0;a.running=a.retreat=false;
   say('Con đã ngã! Chi Chi sẽ hồi sinh con sau 12 giây.');save()
  }
  else if(c.hp<childStat('hp')*.15){if(stage13(c.power)===5)askMeal1911(a,true);else chatKid('request',true)}
 }
-function childIntercept(p,sz){
+function childIntercept(p,sz){if(watching43())return;
  const a=comp,c=kid();if(!a||!c||c.trip||c.rest||a.iv>0||p.dead||p.l<=0)return;
  const h=38+48*a.form,w=19+25*a.form;
  if(!overlap({x:p.x-sz,y:p.y-sz,w:sz*2,h:sz*2},{x:a.x-w/2,y:a.y-h,w,h}))return;
@@ -5927,7 +6272,7 @@ function moveKid(a,tx,ty,d,ds,air,follow){
  }
  a.t+=ds*(a.running?15:4)
 }
-function childStrike(e,beam,ult=false){
+function childStrike(e,beam,ult=false){if(watching43())return;
  const a=comp,c=kid(),s=childSpell(c);
  if(beam||ult)a.dark=darkCast(c.eq);
  let mult;
@@ -5998,7 +6343,7 @@ function chatKid(k,force=false){
  if(!comp||(!force&&comp.talk>0))return;
  const a=(stage13(kid().power)===5?mature13:childLines)[k];comp.line=a[Math.floor(Math.random()*a.length)];comp.talk=2.4;comp.mood=k
 }
-function notifyChild(e){
+function notifyChild(e){if(watching43())return;
  if(!comp||!kid()||!e||e.dead||kid().rest||kid().trip)return;
  if(kid().mode===1||kid().mode===3){comp.threat=e;comp.until=6}
  chatKid('guard')
@@ -6009,11 +6354,18 @@ function askMeal1911(a,lowHP){
 }
 function childTick(d,ds){if(fused())return;
  const c=kid(),px=P.x+14,py=P.y+P.h;
- if(!comp){comp={x:px-32*P.face,y:py,vy:0,t:0,face:P.face,pcd:0,bcd:c.beamCD||0,hit:0,cast:0,talk:0,iv:0,until:0,utter:6,form:0};if(!c.trip)chatKid('hello')}
+ if(!comp){comp={x:px-32*P.face,y:py,vy:0,t:0,face:P.face,pcd:0,bcd:c.beamCD||0,hit:0,cast:0,talk:0,iv:0,until:0,utter:6,form:0};if(!c.trip&&!watching43())chatKid('hello')}
  const a=comp;
- for(const k of ['pcd','bcd','hit','cast','talk','iv','until','utter'])a[k]=Math.max(0,a[k]-ds);
+ for(const k of ['hit','cast','talk','iv','until','utter'])a[k]=Math.max(0,a[k]-ds);
  c.beamCD=a.bcd;
- for(const k of ['mk','cool','ult','help'])c[k]=Math.max(0,(c[k]||0)-ds);
+
+ if(watching43()&&!c.trip){
+  // Không thay đổi chế độ người chơi đã chọn. Đứng bên ngoài vạch võ đài.
+  const left=tour.left43??=(P.x+14<(RING.l+RING.r)/2);
+  a.x=left?RING.l-46:RING.r+46;a.y=CFG.GROUND;a.face=left?1:-1;
+  a.t+=ds*3;a.running=false;a.form=c.mk?1:0;a.fire=a.threat=a.mark=null;
+  a.cast=a.hit=a.talk=a.vy=0;return
+ }
  limitKid();unlockChild();a.form+=((c.mk?1:0)-a.form)*Math.min(1,ds*8);
  const hp=childStat('hp'),ki=childStat('ki');
  riceTick(c,a,ds);
@@ -6182,7 +6534,7 @@ function matchHUD(){
  }
  btn(343,52,114,28,'Dừng đấu',leaveFamilyMatch,'#763853');
  if(m.ready>0){box(343,157,114,82,'#081529d9',16);tx(String(Math.ceil(m.ready)),400,214,46,'#ffd267','center')}
- if(isTouch)btns.forEach(b=>{if(['talk','bean'].includes(b.k)||b.c&&!b.c())return;g.fillStyle='#10172eba';g.beginPath();g.arc(b.x,b.y,32,0,6.28);g.fill();T(b.t,b.x,b.y+8,'white','24px Arial','center')});
+ if(isTouch)paint47();
  else if(!hidden23.has('guide')){box(0,426,W,24,'#0a1730ed',0);tx('A D  Di chuyển     W  Nhảy     F  Bay     J  Đấm     L  Chưởng     Esc  Rời sân',400,443,12,'#fff1c8','center')}
  art.hud()
 }
@@ -6321,18 +6673,31 @@ function childPanel(){
 // Hoạt ảnh theo khớp, tọa độ gốc đặt ở chân.
 function familyArt(x,y,mom=false){
  const a=mom?{face:P.x>x?1:-1,t:performance.now()/300,form:0}:comp,c=mom?null:kid();
- if(!mom&&c.ssTime){
-  g.save();g.translate(x,y);g.scale(.88*a.face,.88);ssAura(c);
-  art.fighter(false,false,{ssTime:c.ssTime,activeSS:c.activeSS,eq:{},fly:y<CFG.GROUND-5,vy:a.vy,atk:(a.hit||0)*SK.punch.cd/.19,castAnim:a.fire?6:(a.cast||0)*42},a);
-  electric199(c);g.restore();return
- }
+ const rank=mom?0:ssRank(c);
+ if(!rank)return familyBody46(x,y,mom,a,c,0);
+ g.save();g.translate(x,y);g.scale(a.face,1);
+ g.save();g.scale(.94,.94);ssAura(c);g.restore();
+ // Chỉ ẩn đồ trang trí trên bản vẽ. Giữ trang bị thật cho hiệu ứng chiêu.
+ familyBody46(0,0,false,{...a,face:1,form:0},{power:Math.max(c.power,1500000),eq:{ao:c.eq.ao,giay:c.eq.giay}},rank,c.eq);
+ g.scale(.94,.94);electric199(c);g.restore()
+}
+function familyBody46(x,y,mom,a,c,rank,gear=c?.eq){
+ const [tone,shade,light,eye]=rank===5?['#24dafa','#1163bb','#caffff','#008cc1']:rank===4?['#ff384e','#a00d41','#ffb490','#d41c3b']:['#ffdd38','#e58813','#fffbb0','#007ad5'];
  const t=a.t,s=Math.sin(t),step=a.running?s:0,ape=a.form,fur=ape>.45,hit=a.hit?Math.sin(Math.PI*a.hit/.19):0,cast=a.fire ? .66+.07*Math.sin(t*4):a.cast?Math.sin(Math.PI*a.cast/.23):0;
- const ink='#1b1832',hair=fur?'#653225':'#222039',skin=!fur&&c?.eq.ct==='ct_nova'?'#c5e5ff':fur?'#b16a40':'#ffd39e',trim=c?.eq.ct==='ct_nova'?'#7bdfff':mom?'#ffbe56':c.eq.ct==='ct_vu'?'#ff375d':'#ff734e',ct=c?.eq.ct,coat=!fur&&spaceSuit(ct)?(ct==="ct_nova"?"#080d1c":"#109bb6"):mom?'#94397e':fur?'#683622':ct==='ct_noel'?'#c63545':ct==='ct_tho'?'#9831aa':ct==='ct_vu'?'#23152e':ct?'#345bb3':c.eq.ao?'#2366ab':'#108f96';
+ const ink='#1b1832',hair=rank?tone:fur?'#653225':'#222039',skin=!fur&&c?.eq.ct==='ct_nova'?'#c5e5ff':fur?'#b16a40':'#ffd39e',trim=c?.eq.ct==='ct_nova'?'#7bdfff':mom?'#ffbe56':c.eq.ct==='ct_vu'?'#ff375d':'#ff734e',ct=c?.eq.ct,coat=!fur&&spaceSuit(ct)?(ct==="ct_nova"?"#080d1c":"#109bb6"):mom?'#94397e':fur?'#683622':ct==='ct_noel'?'#c63545':ct==='ct_tho'?'#9831aa':ct==='ct_vu'?'#23152e':ct?'#345bb3':c.eq.ao?'#2366ab':'#108f96';
  g.save();g.translate(x,y);const {m,sx,sy}=mom?{m:0,sx:1.65,sy:1.85}:size13(c,a);g.scale(a.face*sx,sy);g.lineCap='round';g.lineJoin='round';
  function oval(x,y,w,h,col,b=ink,l=1.5){g.beginPath();g.ellipse(x,y,w,h,0,0,Math.PI*2);g.fillStyle=col;g.fill();if(b){g.strokeStyle=b;g.lineWidth=l;g.stroke()}}
  function shape(path,col,b=ink,l=1.5){const p=new Path2D(path);g.fillStyle=col;g.fill(p);if(b){g.lineWidth=l;g.strokeStyle=b;g.stroke(p)}}
  function limb(x,y,j,k,u,v,col,w){for(const [z,b] of [[ink,w+3],[col,w]]){g.strokeStyle=z;g.lineWidth=b;g.beginPath();g.moveTo(x,y);g.lineTo(j,k);g.lineTo(u,v);g.stroke()}}
  const bob=(a.running?-Math.abs(step)*3:s*.75),base=-13+bob-8*m;
+ if(rank===3){
+  g.save();g.translate(hit*3,bob-8*m);g.rotate(hit*.14+(a.running?.13:0));
+  g.translate(-5,-38);g.rotate(.05*Math.sin(t*2)+(a.running?.38:0));
+  shape('M6 5 Q-12 -10 -20 6 L-15 4 Q-26 12 -27 21 L-21 17 Q-24 28 -30 32 L-20 30 L-24 37 Q-11 34 -8 27 L-9 32 Q1 26 4 12Z',shade);
+  shape('M3 4 Q-11 -4 -18 5 L-11 3 Q-21 11 -24 18 L-16 12 Q-17 23 -26 30 Q-13 26 -10 15 Q-10 26 -20 34 Q-6 29 1 10Z',tone,null);
+  shape('M-3 3 Q-12 6 -18 14 L-10 8 L-13 16Z M-15 17 Q-16 24 -23 28 L-17 21Z',light,null);
+  g.restore()
+ }
  if(!fur&&c?.eq.weapon&&c.eq.weapon!=='kunai'){
   g.save();g.translate(0,bob-8*m);g.scale(.59,.59);
   if(c.eq.weapon==='tui_qua')art.sack();else drawBackWeapon(c.eq.weapon,false);
@@ -6368,12 +6733,21 @@ function familyArt(x,y,mom=false){
  oval(-1,-1,12,12,hair);oval(-10,2,3.5,4,skin);oval(1,1,10.6,10,skin);
  if(fur){oval(5,6,8,5,'#efb175');oval(6,3,3,1.8,ink);oval(12,0,3,4,skin)}
  if(fur){shape('M-11 3 L-15 -4 L-11 -4 L-14 -12 L-7 -9 L-6 -16 L0 -11 L8 -15 L7 -11 L15 -10 L10 -3 L5 -4 L1 -1 L-6 -4Z',hair);shape('M-1 7 Q5 5 11 7 Q7 13 1 10Z','#4a172c',ink,1);shape('M0 7 L2 10 L3 7 M7 7 L9 10 L10 7Z','#fff',null)}
- if(!mom&&!fur)shape('M-10 3 L-16 -3 L-10 -4 L-15 -11 L-6 -9 L-7 -16 L1 -11 L8 -15 L7 -10 L15 -8 L10 -3 L6 -5 L2 0 L0 -5 L-6 -1 L-5 -5Z',hair);
+ if(rank){
+  const crest=rank===4?'M-10 3 L-16 -3 L-10 -4 L-15 -11 L-6 -9 L-7 -16 L1 -11 L8 -15 L7 -10 L15 -8':
+   rank===1?'M-10 3 L-17 -5 L-11 -5 L-17 -15 L-7 -11 L-9 -22 L0 -14 L7 -21 L7 -12 L15 -14':
+   rank===3?'M-10 3 L-19 -6 L-14 -6 L-22 -17 L-12 -14 L-17 -24 L-5 -17 L-6 -25 L4 -17 L10 -21 L10 -13 L16 -13':
+   'M-10 3 L-17 -6 L-12 -6 L-18 -18 L-9 -13 L-11 -26 L-2 -18 L1 -29 L6 -17 L12 -22 L10 -12 L16 -15';
+  shape(crest+(rank===3?' L11 -5 L6 -7 L3 -4 L-2 -7 L-7 -5Z':' L10 -3 L6 -5 L2 0 L0 -5 L-6 -1 L-5 -5Z'),tone);
+  shape('M-10 1 L-14 -4 L-9 -3 L-12 -9 L-4 -5 L-3 -9 L2 -6 L7 -10 L6 -6 L10 -5 L6 -5 L3 -3 L-2 -6 L-7 -5Z',shade,null);
+  shape('M-10 -9 L-6 -8 L-3 -6Z M-5 -13 L0 -9 L1 -7Z M6 -12 L4 -8 L2 -7Z',light,null);
+  if(rank!==4)shape(rank===1?'M-7 -18 L-2 -14 L-1 -10Z M6 -18 L5 -13 L2 -10Z':'M-9 -21 L-4 -16 L-2 -11Z M1 -23 L3 -16 L1 -11Z',light,null)
+ }else if(!mom&&!fur)shape('M-10 3 L-16 -3 L-10 -4 L-15 -11 L-6 -9 L-7 -16 L1 -11 L8 -15 L7 -10 L15 -8 L10 -3 L6 -5 L2 0 L0 -5 L-6 -1 L-5 -5Z',hair);
  else shape('M-11 2 Q-14 -11 0 -12 Q11 -12 12 -2 L6 -6 L3 -2 L2 -6 L-6 -2 L-6 -5Z',hair);
  if(ct==='ct_noel'&&!fur){shape('M-11 -8 Q-3 -23 13 -13 L16 -6 L8 -8Z','#df3540');oval(15,-6,3,3,'white');oval(0,-8,12,2.5,'white')}
  if(m>=.75){
   shape('M-6 -2 L2 1 L2 4 Q-5 5 -6 -2Z M5 1 L10 -2 Q10 4 6 4Z','#fff9ee',ink,1);
-  oval(.1,1.9,1.1,1.9,ink,null);oval(8,1.6,1,1.85,ink,null);
+  oval(.1,1.9,1.1,1.9,rank?eye:ink,null);oval(8,1.6,1,1.85,rank?eye:ink,null);
   shape('M-6 -4 L2 -1 L-5 -3Z M5 -1 L10 -4 L9 -3Z',ink,ink,1);
   shape('M1 6 Q4 7 7 6 Q4 '+(a.talk?10:7)+' 1 6Z',a.talk?'#c54b3a':ink,ink,.85)
  }else for(const i of [-2,7]){
@@ -6396,7 +6770,7 @@ function familyArt(x,y,mom=false){
  }
  if(!fur&&c?.eq.acc==='dial')dialArt(0,-17,4.2);
  }
- if(a.fire&&darkCast(c.eq))blackFire(17,-23,1,3+8*Math.min(1,a.fire.elapsed/fire156.wind),0);
+ if(a.fire&&darkCast(gear))blackFire(17,-23,1,3+8*Math.min(1,a.fire.elapsed/fire156.wind),0);
  else if(a.fire){
   const p=Math.min(1,a.fire.elapsed/fire156.wind),r=3+8*p+.6*Math.sin(p*28);
   g.save();g.translate(17,-23);
@@ -6419,6 +6793,12 @@ function familyArt(x,y,mom=false){
 }
 function drawFamily(){
  const a=comp,c=kid();if(!a||!c||c.trip&&c.trip.map!==lvl.id)return;
+ if(watching43()&&!c.trip){
+  // Khán đài ở sau sân, luôn nằm trong khung hình khi máy quay bám theo bố.
+  const x=cam+(a.face===1?80:W-80),y=318;
+  g.save();g.translate(x,y);g.scale(.74,.74);shadow(0,0,19);familyArt(0,0);g.restore();
+  return
+ }
  const x=a.x,y=a.y,sz=size13(c,a),h=c.ssTime?(ssRank(c)>=2?114:101):sz.h+6+(c.eq.ct==='ct_tho'&&a.form<.45?8*sz.sy:0),ox=a.face*17*sz.sx;
  g.save();
  if(a.cast&&a.end){
@@ -6500,7 +6880,8 @@ function familyHud(){if(fused()||hidden23.has('family'))return;
  action(x+119,y+29,72,20,wait?'Đậu '+wait+'s':'Đậu '+beanCount(),!wait&&P.karin.beans&&familyNeedsFood()?eatKarinBean:null,'',10);
  action(x+6,y+80,102,22,c.trip?tripPlace(c)+'  ›':'Chi tiết  ›',()=>{ui='child';childSlot='fight';msgT=0},'',10);
  action(x+111,y+80,80,22,(isTouch||hidden23.has('guide')?'':'V · ')+(c.mode===4?'Gọi con':'Về nhà'),tripOrder,c.mode===4?'main':'active',11);
- ['Theo','Bảo vệ','Đứng','Đánh'].forEach((n,i)=>action(x+6+47*i,y+54,45,22,n,()=>setOrder(i),c.mode===i?'main':'',10))
+ if(watching43()&&!c.trip)tx('Con đang cổ vũ ngoài võ đài',x+99,y+69,11,'#ffdc86','center',184);
+ else ['Theo','Bảo vệ','Đứng','Đánh'].forEach((n,i)=>action(x+6+47*i,y+54,45,22,n,()=>setOrder(i),c.mode===i?'main':'',10))
 }
 
 // 0 = farm, 1..7 = duels, 8 and 9 = commanders. due is a wall-clock deadline.
@@ -6850,9 +7231,23 @@ function ssRank(a=P){return a?.ssTime?(a.activeSS||1):0}
 function ssBase(a=P){return [1,2,2.5,2.8,3.5,4][ssRank(a)]}
 function ssPct(k,a=P){return (k==='atk'?[0,.3,.4,.5,.5,.6]:[0,.5,.7,.75,.9,.95])[ssRank(a)]}
 function childDef199(){return childGear('def')+(ssRank(kid())===1?100:0)}
+// 19.45. Giữ phần lẻ khi đổi về cấp chung thấp hơn. Dữ liệu này chỉ
+// có hiệu lực khi giá trị hiện tại vẫn đúng với giá trị đã làm tròn.
+function rounded45(k,value){
+ return k==='hp'&&value>0?Math.max(1,Math.round(value)):Math.round(value)
+}
+function remember45(actor,hp,ki){
+ const key=actor===P?'father45':'child45';
+ if(actor.ssTime)P.fusion[key]={hp,ki};else delete P.fusion[key]
+}
+function share45(actor,k,max){
+ const prev=P.fusion[actor===P?'father45':'child45']?.[k];
+ if(actor.ssTime&&Number.isFinite(prev)&&prev>=0&&prev<=1&&rounded45(k,prev*max)===actor[k]&&actor[k]>0)return prev;
+ return Math.min(1,Math.max(0,actor[k]/max))
+}
 function childChange199(time){
  const c=kid(),h=c.hp/childStat('hp'),k=c.ki/childStat('ki');
- c.activeSS=time?c.ss:0;c.ssTime=time;
+ c.activeSS=time?c.ss:0;c.ssTime=time;remember45(c,h,k);
  c.hp=h>0?Math.max(1,Math.round(h*childStat('hp'))):0;c.ki=Math.round(k*childStat('ki'))
 }
 function childStart199(){if(fused())return say('Đang Hợp Thể');
@@ -6918,9 +7313,59 @@ function ssStart(){
 }
 function ssChange(time,rank=ssLimit()){
  const hp=P.hp/maxHp(),ki=P.ki/maxKi();
+ const pool=fused()&&time&&!P.ssTime?P.fusion.pool45:null;
+ const before=pool?{hp:[P.hp,maxHp()],ki:[P.ki,maxKi()]}:null;
 if(P.kai&&ssRank()===5&&(!time||rank!==5)){P.kai=0;P.north.rest=Date.now()+5000}
  P.activeSS=time?rank:0;P.ssTime=time;
- P.hp=hp>0?Math.max(1,Math.round(hp*maxHp())):0;P.ki=Math.round(ki*maxKi())
+ if(!fused())remember45(P,hp,ki);
+ else delete P.fusion.pool45;
+ P.hp=hp>0?Math.max(1,Math.round(hp*maxHp())):0;P.ki=Math.round(ki*maxKi());
+ if(pool){
+  for(const k of ['hp','ki']){
+   const part=pool[k], [value,max]=before[k];
+   if(!part||part.max!==max||![part.dad,part.child,part.start].every(Number.isFinite)||
+      part.dad<0||part.dad>1||part.child<0||part.child>1||part.start<0||part.start>max)continue;
+   const limit=k==='hp'?maxHp():maxKi(),target=combined45(k,part,limit);
+   // Sau hợp thể, giữ tỷ lệ còn lại nếu mất HP/KI, hoặc phần thiếu
+   // đã hồi nếu tăng. Không hoàn lại KI đã tiêu hay sát thương đã nhận.
+   const v=Math.max(0,Math.min(max,value)),start=part.start;
+   const amount=v===start?target:v<start?target*v/start:
+     target+(limit-target)*(v-start)/(max-start);
+   P[k]=Math.min(limit,rounded45(k,amount))
+  }
+  syncBody43()
+ }
+}
+let inClock43=false,pending43=false;
+function clock43(){
+ if(inClock43||familyMatch)return;
+ const now=Date.now(),elapsed=Math.max(0,now-(P.clock43??now))/1000;
+ P.clock43=now;
+ const dec=(a,k,rate=1)=>{if(a[k]>0)a[k]=Math.max(0,a[k]-elapsed*rate)};
+ inClock43=true;
+ try{
+  for(const k of ['mk','mkCd','duelCd','superCD'])dec(P,k);
+  for(const k of ['kcd','atk','punchWait42'])dec(P,k,60);
+  const c=kid();
+  if(c){
+   for(const k of ['mk','cool','ult','help','beamCD'])dec(c,k);
+   if(comp){dec(comp,'pcd');comp.bcd=c.beamCD||0}
+   if(c.rest>0&&c.trip){
+    dec(c,'rest');
+    if(c.rest<=1e-7){
+     c.rest=0;c.hp=childStat('hp');c.ki=childStat('ki');c.trip.home=c.mode===4;
+     if(comp)comp.iv=2;
+     say(c.mode===4?'Con đã hồi sinh ở nhà.':'Con đã hồi sinh ở Chi Chi và đang tìm bố!');pending43=true
+    }
+   }
+  }
+  for(const k of WBK)if(!P.wb[k].map)dec(P.wb[k],'cd');
+  ssTick(elapsed);
+  P.hp=Math.min(maxHp(),P.hp);P.ki=Math.min(maxKi(),P.ki);
+  if(c&&!fused()){c.hp=Math.min(c.hp,childStat('hp'));c.ki=Math.min(c.ki,childStat('ki'))}
+  syncBody43()
+ }finally{inClock43=false}
+ if(pending43){pending43=false;save()}
 }
 function ssTick(ds){
  if(fused()){fusionTick();return}
@@ -7337,7 +7782,7 @@ function arrival17(){
  for(const e of enemies)if(e.fish)e.y=e.y0=e.type==='fin17'?572:476;
  if(lvl.chief)spawn17()
 }
-function record17(e){if(e.arc)return ;if(e.form20)return record20(e);if(e.team19)return record19(e);P.voyage[e.type]={hp:e.hp,son:e.sonD,father:e.fatherD,at:Date.now()}}
+function record17(e){if(e.inv38||e.arc)return ;if(e.form20)return record20(e);if(e.team19)return record19(e);P.voyage[e.type]={hp:e.hp,son:e.sonD,father:e.fatherD,at:Date.now()}}
 function retreat17(){const e=enemies.find(e=>e.chief&&!e.dead);if(e)record17(e)}
 function spawn17(){if(lvl.id==='rift20')return spawn20();if(lvl.id==='squad19')return spawn19();
  const k=lvl.chief,s=P.voyage[k];
@@ -7693,7 +8138,35 @@ const mission19={npc:'dende',title:'Tiêu diệt Tiểu đội sát thủ Ginyu'
 QUESTS.push(mission19);
 let guests19=[],change19=null;
 const clamp19=(x,a,b)=>Math.max(a,Math.min(b,x));
+// NV29 dùng chung cách thi triển, tách riêng dữ liệu lưu khỏi Namek.
+function invasionSkill39(){
+ return lvl.id===P.invasion38.map&&(P.invasion38.step===3||P.invasion38.step===7)
+}
+function skillMap39(){return lvl.id==='squad19'||invasionSkill39()}
+function snapshot39(){
+ if(!invasionSkill39()||P.hp<=0)return null;
+ const e=enemies.find(o=>o.inv38&&!o.dead);
+ if(!e||e.hp<=0||(!e.stuns&&!e.cast19&&!e.tries19&&!e.used19))return null;
+ return {map:lvl.id,type:e.type,hp:e.hp,x:e.x,y:e.y,px:P.x,py:P.y,ph:P.hp,ki:P.ki,fly:P.fly,
+  stuns:e.stuns,freeze:P.freezeT,used:e.used19,tries:e.tries19,wait:e.wait19,cast:e.cast19,
+  swap:change19?.e===e?change19.a:null}
+}
+function resume39(s){
+ if(!s||s.map!==lvl.id||!invasionSkill39())return;
+ const e=enemies.find(v=>v.inv38&&v.type===s.type);
+ if(!e||![s.hp,s.x,s.y,s.px,s.py,s.ph,s.ki].every(Number.isFinite)||s.hp<=0||s.ph<=0)return;
+ const guldo=e.type==='guldo',a=s.swap,c=s.cast;
+ Object.assign(e,{hp:Math.min(s.hp,e.mhp),x:clamp19(s.x,0,lvl.width-e.w),y:clamp19(s.y,0,380-e.h),
+  aggro:9999,stuns:clamp19(s.stuns|0,0,2),tries19:clamp19(s.tries|0,0,3),used19:!!s.used,wait19:clamp19(+s.wait||0,0,10)});
+ Object.assign(P,{x:clamp19(s.px,0,lvl.width-P.w),y:clamp19(s.py,0,380-P.h),hp:Math.min(s.ph,maxHp()),ki:clamp19(s.ki,0,maxKi()),fly:!!s.fly,
+  freezeT:guldo?clamp19(+s.freeze||0,0,3):0});
+ if(!guldo&&a&&a.left>0&&a.left<=30&&[a.left,a.cd,a.grace].every(Number.isFinite)&&Array.isArray(a.shots)){
+  e.used19=true;change19={e,a};P.fly=false
+ }else if(!guldo&&c&&[c.x,c.y,c.left].every(Number.isFinite)&&c.left>0&&c.left<=2.1)e.cast19=c;
+ cam=clamp19((change19?e.x:P.x)-W/2,0,lvl.width-W)
+}
 function record19(e){
+ if(e.inv38)return;
  P.voyage.round19={hp:e.hp,at:Date.now(),son:e.sonD,father:e.fatherD,used:e.used19,stuns:e.stuns||0,cast:e.cast19,tries:e.tries19||0,wait:e.wait19||0};
 }
 function spawn19(){
@@ -7706,7 +8179,9 @@ function spawn19(){
  if(s){
  e.hp=Math.min(e.mhp,s.hp+Math.floor(Math.max(0,Date.now()-s.at)/1000)*Math.round(e.mhp*.01));
  Object.assign(e,{used19:s.used,stuns:s.stuns,tries19:s.tries||0,wait19:s.wait||0,sonD:s.son,fatherD:s.father});
- if(s.cast){e.used19=false;e.hp=s.hp;e.wait19=0;e.aggro=9999}
+ if(e.type==='ginyu'&&s.cast&&[s.cast.x,s.cast.y,s.cast.left].every(Number.isFinite)&&s.cast.left>0&&s.cast.left<=2.1){
+  e.used19=false;e.hp=s.hp;e.wait19=0;e.aggro=9999;e.cast19=s.cast
+ }
  if(v.switch19&&e.type==='ginyu'){
  const a=v.switch19;change19={e,a};e.x=a.ex;e.y=a.ey;e.hp=a.hp;P.x=a.px;P.y=a.py;P.hp=Math.min(maxHp(),a.ph);e.aggro=9999
  }
@@ -7751,7 +8226,7 @@ function stepSkills19(ds){
  if(e.wait19>0){
   e.wait19=Math.max(0,e.wait19-ds);
   if(e.wait19<1e-7)e.wait19=0;
-  if(P.voyage.round19)P.voyage.round19.wait=e.wait19
+  if(!e.inv38&&P.voyage.round19)P.voyage.round19.wait=e.wait19
  }
  return beam19(ds)
 }
@@ -7765,7 +8240,8 @@ function beam19(ds){
  }
  e.used19=true;e.wait19=0;record19(e);
  endOrb();stopSuper();if(P.kai)kaiOff();P.mk=P.freezeT=P.atk=P.castAnim=P.vx=P.vy=0;P.fly=false;comp=null;floats=[];parts=[];art.resetFX();projs=[];eprojs=[];msgT=0;
- const a=P.voyage.switch19={left:30,ex:e.x,ey:e.y,px:P.x,py:P.y,hp:e.hp,ph:P.hp,shots:[],cd:2,grace:0};
+ const a={left:30,ex:e.x,ey:e.y,px:P.x,py:P.y,hp:e.hp,ph:P.hp,shots:[],cd:2,grace:0};
+ if(!e.inv38)P.voyage.switch19=a;
  change19={e,a};cam=clamp19(e.x-360,0,lvl.width-W);save();return true
 }
 function control19(d,ds){
@@ -7788,12 +8264,17 @@ function control19(d,ds){
  return p.x>0&&p.x<lvl.width&&p.y>0&&p.y<405
  });
  e.hurtT=Math.max(0,e.hurtT-d);cam=clamp19(X-400,0,lvl.width-W);
- Object.assign(a,{ex:e.x,ey:e.y,px:P.x,py:P.y,hp:e.hp});
+ syncBody43();
  if(a.left>1e-7&&e.hp>0)return;
- change19=null;delete P.voyage.switch19;P.ivt=120;P.vy=P.castAnim=0;P.y=Math.min(P.y,332);
+ change19=null;if(!e.inv38)delete P.voyage.switch19;P.ivt=120;P.vy=P.castAnim=0;P.y=Math.min(P.y,332);
  if(e.hp<=0){
- P.hp=0;e.hp=Math.round(.3*e.mhp);record19(e);loadLevel(lvl);P.hp=maxHp();P.ki=maxKi();P.x=110;P.y=332;P.ivt=180;
- dlg={who:'Bạn đã ngã!',text:'Thân xác Ginyu bị tiêu diệt khi bạn còn ở bên trong. Bạn hồi sinh tại Namek 5. Ginyu đã dùng hết lượt hoán đổi.'}
+ P.hp=0;if(fused())split12(true);e.hp=Math.round(.3*e.mhp);record19(e);loadLevel(lvl);
+ if(e.inv38){
+  const boss=enemies.find(v=>v.inv38&&v.type==='ginyu');
+  if(boss)Object.assign(boss,{hp:e.hp,used19:true,tries19:e.tries19})
+ }
+ P.hp=maxHp();P.ki=maxKi();P.x=110;P.y=332;P.ivt=180;
+ dlg={who:'Bạn đã ngã!',text:'Thân xác Ginyu bị tiêu diệt khi bạn còn ở bên trong. Bạn hồi sinh tại '+(e.inv38?lvl.name:'Namek 5')+'. Ginyu đã dùng hết lượt hoán đổi.'}
  }else{record19(e);say('Đã trở về cơ thể của bạn!');e.kc=95}
  cam=clamp19(P.x-400,0,lvl.width-W);save()
 }
@@ -8159,7 +8640,7 @@ function fire20(e){
  for(let j=-n;j<=n;j++){const b=a+j*.23;eprojs.push({x,y,vx:v*Math.cos(b),vy:v*Math.sin(b),l:116,owner:e,dmg:e.kame.dmg})}
  quake20=Math.max(quake20,e.form20*2)
 }
-function impact20(x){
+function impact20(x){if(lvl.id!=='rift20')return boom(x,376,'#ffd259',28);
  const scars=P.voyage.scars20??=[];
  scars.push(Math.round(x));if(scars.length>22)scars.shift();
  quake20=18;boom(x,376,'#ff8839',28)
@@ -8192,8 +8673,8 @@ function fighter20(e,x,f){
  g.save();
  const {shape:S,line:L,gem:O,b}=ink184(),i=e.form20,t=performance.now()*.004,
  q=e.rage?1-(e.swell||0)/54:0,m=i===2,h=i===3,z=i===4,
- a=['','#ffbb44','#f55442','#dd458a','#44f6de'][i],u=['','#bc5030','#8c243b','#742554','#137c94'][i],
- skin=z?'#89e5df':'#b7b2df',shade=z?'#4095aa':'#73689e',shell='#fff1d6',edge='#c59e95',dark='#393251',
+ a=e.inv38?'#ffbe13':['','#ffbb44','#f55442','#dd458a','#44f6de'][i],u=e.inv38?'#ac5306':['','#bc5030','#8c243b','#742554','#137c94'][i],
+ skin=e.inv38?'#ffdb49':z?'#89e5df':'#b7b2df',shade=e.inv38?'#c2790c':z?'#4095aa':'#73689e',shell=e.inv38?'#fff290':'#fff1d6',edge=e.inv38?'#e39518':'#c59e95',dark=e.inv38?'#733708':'#393251',
  swing=e.animAtk?Math.sin(Math.PI*e.animAtk/(e.span155||21)):0;
  g.translate(x,e.y+e.h);g.scale(f*e.h/119,e.h/119);g.translate(0,-2+Math.sin(t)*1.2);
  if(e.rage||e.charge){
@@ -8358,9 +8839,9 @@ for(let i=1;i<=2;i++){
  npcs:high?[{k:'mentorZ',x:320,name:'Sư phụ Tịnh Không'}]:[{k:'ship17',x:215,name:'Về Trụ sở Capsule'}]})
 }
 function dropZ(e){
- if(!lvl.zad||P.q.i<20||P.manuals>=999||Math.random()>=lvl.rate)return;
+ if(!lvl.zad||P.instant||P.q.i<20||P.manuals>=999||Math.random()>=lvl.rate)return;
  P.manuals++;popup(e.x,e.y-80,'+1 Bí Kíp • '+P.manuals+'/999','#ffea94');
- if(P.manuals===999)say(P.instant?'Đã đủ 999 Bí Kíp Tu Luyện':'Đủ 999 cuốn! Gặp Sư phụ ở Zadat 2')
+ if(P.manuals===999)say('Đủ 999 cuốn! Gặp Sư phụ ở Zadat 2')
 }
 function lessonZ(){
  const who='Sư phụ Tịnh Không',help='Nhấn X hoặc nút Đánh dấu. Nhấn X lần nữa hoặc chọn Dịch chuyển để quay về. Hồi 5 giây. Mất dấu khi đổi map hoặc hồi sinh.';
@@ -8387,7 +8868,7 @@ addEventListener('keydown',ev=>{if(ev.key.toLowerCase()==='x'&&!ev.repeat&&!ev.c
 function blinkHUD(){
  if(!blinkOpen())return;
  const left=P.blinkUntil-Date.now(),prefix=hidden23.has('guide')?'':'X  •  ';
- btn(495,tour.on||challenge.on||lvl.id==='squad19'?272:61,155,29,locked13()?prefix+'Đang khóa':left>0?'Hồi • '+(Math.ceil(left/100)/10).toFixed(1)+' s':seal?prefix+'Dịch chuyển':prefix+'Đánh dấu',blinkZ,left>0?'#424563':seal?'#007c7b':'#554592')
+ btn(495,tour.on||challenge.on||lvl.id==='squad19'?(isTouch?232:272):61,155,29,locked13()?prefix+'Đang khóa':left>0?'Hồi • '+(Math.ceil(left/100)/10).toFixed(1)+' s':seal?prefix+'Dịch chuyển':prefix+'Đánh dấu',blinkZ,left>0?'#424563':seal?'#007c7b':'#554592')
 }
 function blinkFX(){
  if(!seal&&!flashes.length)return;
@@ -8857,6 +9338,8 @@ function roomMenu(){
  btns:[...(!reason?[{t:free?'Vào miễn phí':'Vào • '+ROOM_PRICE+' Ngọc',fn:roomEnter}]:[]),{t:'Quay lại',fn:kamiTalk}]}
 }
 function roomMove(id,x){
+ if(id!==ROOM_ID&&id!=='skyTemple')return;
+ if(id===ROOM_ID&&blocked(LEVELS[LV(id)],'restore'))return;
  ui=dlg=null;hot=[];li=LV(id);loadLevel(LEVELS[li]);P.x=x;P.y=CFG.GROUND-P.h;P.vx=P.vy=P.atk=P.castAnim=P.jumps=0;P.fly=false;P.ivt=120;
  cam=Math.max(0,Math.min(lvl.width-W,x-W/2));save()
 }
@@ -8919,7 +9402,7 @@ function roomSky(){
 }
 
 let last=0;
-function loop(t){if(flight17)fusionTick();roomTick();const dt=t-last,d=Math.min(2,dt/16.67||1),ds=Math.min(.5,Math.max(0,dt/1000)||0);last=t;if(flight17){fly17();keep()}else{update(d,ds);draw()}requestAnimationFrame(loop)}
+function loop(t){if(!disk42.active)return;if(id42('picker42').open){last=t;requestAnimationFrame(loop);return}if(flight17)clock43();roomTick();const dt=t-last,d=Math.min(2,dt/16.67||1),ds=Math.min(.5,Math.max(0,dt/1000)||0);last=t;if(flight17){fly17();keep()}else{update(d,ds);draw()}requestAnimationFrame(loop)}
 // 19.15 — Địa Ngục
 const F12={cost:200,rate:.1,duration:300000};
 LEVELS.push({...beyond,id:'inferno',name:'Địa Ngục',width:3480,L:null,R:null,sky:['#180d32','#fe713c'],route:'← Zanemba • Trở về Bắc Kaio',npcs:[{k:'zan',name:'Zanemba',x:180}],spawns:Array.from({length:13},(_,i)=>['hell'+(i%3),580+i*216])});
@@ -8978,8 +9461,17 @@ function normalizeFusion(){
 }
 function fused(){return !!P?.fusion?.end}
 function time12(){return Math.max(0,Math.ceil(((P.fusion.end||P.fusion.ready)-Date.now())/1000))}
-function joined(k){return fused()?childStat(k,P):0}
+function joined(k){return fused()&&(k==='hp'||k==='ki'||k==='atk')?childStat(k,P):0}
+// Một phép chiếu cho cả hai thứ tự. Dùng dạng chung đang hoạt động,
+// không lập bảng riêng cho từng cấp. Phần của con tính sau khi làm tròn
+// theo chỉ số riêng, rồi áp đúng hệ số của map lên phần được cộng.
+function combined45(k,part,limit){
+ const dadMax=weight13(.85,ownVital45(k)),childMax=childStat(k,P);
+ const dad=rounded45(k,part.dad*dadMax),child=rounded45(k,part.child*childMax);
+ return Math.min(limit,rounded45(k,dad+child/childMax*(limit-dadMax)))
+}
 function startFusion(){
+ if(tour.on)return say('Đang thi đấu • Không thể Hợp Thể');
  if(lvl.floor13===6)return say('Tầng 6 cấm Hợp Thể');
  if(lvl.floor13===3&&P.freezeT)return;
  const f=P.fusion,c=kid();
@@ -8987,10 +9479,23 @@ function startFusion(){
  if(time12())return say('Hợp Thể hồi sau '+fmt(time12()));
  if(!c||c.trip||c.rest||c.hp<=0)return say('Cần đệ tử còn sống ở bên bố');
  if(P.kai||P.mk||c.mk||orb)return say('Kết thúc Kaioken, hóa Khỉ hoặc Nguyên khí trước');
- const h=c.hp/childStat('hp'),k=c.ki/childStat('ki');
+ const pool={};
+ for(const k of ['hp','ki']){
+  const own=k==='hp'?maxHp():maxKi();
+  pool[k]={dad:share45(P,k,own),child:share45(c,k,childStat(k))}
+ }
  capSharedSS();
+ const own={hp:maxHp(),ki:maxKi()};
  f.ssAt=Date.now();f.end=f.ssAt+F12.duration;f.ready=f.end+F12.duration;
- P.hp=Math.min(maxHp(),P.hp+Math.round(h*joined('hp')));P.ki=Math.min(maxKi(),P.ki+Math.round(k*joined('ki')));
+ for(const k of ['hp','ki']){
+  const part=pool[k],limit=k==='hp'?maxHp():maxKi();
+  part.max=limit;
+  part.start=P.ssTime?combined45(k,part,limit):
+    rounded45(k,Math.min(P[k],own[k])+part.child*(limit-own[k]));
+  P[k]=part.start
+ }
+ delete f.father45;delete f.child45;delete f.pool45;
+ if(!P.ssTime)f.pool45=pool;
  comp=null;for(const e of enemies)e.childFocus=0;
  art.motion.shake=5;boom(P.x+14,P.y,'#91fffb',32);tone(120,910,1.1,.08,'triangle');say('Lưỡng Long Nhất Thể • 5 phút');save()
 }
@@ -9012,7 +9517,7 @@ function syncFusionSS(now){
 function fusionTick(){
  if(!fused())return;
  const now=Date.now();
- if(now>=P.fusion.end)return split12(false,now);
+ if(P.hp<=0||now>=P.fusion.end)return split12(P.hp<=0,now);
  syncFusionSS(now)
 }
 function split12(dead,now=Date.now()){
@@ -9020,11 +9525,16 @@ function split12(dead,now=Date.now()){
  syncFusionSS(now);
  const f=P.fusion,c=kid();
  const h=Math.min(1,Math.max(0,P.hp/maxHp())),k=Math.min(1,Math.max(0,P.ki/maxKi()));
- f.ready=dead?now+F12.duration:f.end+F12.duration;f.end=0;delete f.ssAt;
+ f.ready=dead?now+F12.duration:f.end+F12.duration;f.end=0;delete f.ssAt;delete f.pool45;delete f.father45;delete f.child45;
  c.activeSS=P.activeSS;c.ssTime=P.ssTime;c.ssRest=c.ss?P.ssRest:0;
  P.hp=dead?0:Math.max(1,Math.round(maxHp()*h));P.ki=Math.round(maxKi()*k);
- c.hp=Math.max(1,Math.round(childStat('hp')*h));c.ki=Math.round(childStat('ki')*k);
- comp=null;boom(P.x+14,P.y,'#ffe49c',22);say('Đã tách Hợp Thể');save()
+ if(dead)fallen43(c);
+ else{
+  c.hp=Math.max(1,Math.round(childStat('hp')*h));c.ki=Math.round(childStat('ki')*k);
+  if(tour.on)tour.watch43=true
+ }
+ syncBody43();
+ comp=null;boom(P.x+14,P.y,'#ffe49c',22);say(dead?'Con đã ngã • Hồi sinh ở Chi Chi sau 12 giây':watching43()?'Đã tách • Con đứng ngoài xem bố thi đấu':'Đã tách Hợp Thể');save()
 }
 function sky12(){
  g.save();
@@ -9139,12 +9649,12 @@ function dragons12(){
 }
 
 // 19.15
-const lockMsg13='Hạ boss tầng này trước khi dịch chuyển!';
+const lockMsg13='Hạ boss hoặc gặp Babidi ở bên trái để rút lui.';
 const plans13=[
  ['Vệ binh Ấn M','Trọng trường','HP và KI −15%  •  Sức đánh −10%',1,1,0,10],
  ['Zacon','Hang âm vang','Miễn chưởng  •  Dùng đòn đấm',1,1,0,7],
  ['Dabura','Điện thạch anh','Còn 50% HP sẽ hóa đá bạn 3 giây',1.1,1.1,0,11],
- ['Bư Béo','Lò sinh khí','Hồi 4% HP mỗi 8 giây',2,2,.08,7],
+ ['Bư Béo','Lò sinh khí','Hồi 3% HP mỗi 10 giây',2,2,.08,7],
  ['Bư Han','Pháo đài đỏ','Sát thương cao  •  Hồi 2% HP mỗi 10 giây',1.8,4,-.05,12],
  ['Bư Kid','Vực tận thế','Cấm Hợp Thể  •  20% chí mạng ×1,5',1.55,3,-.08,14]
 ];
@@ -9209,7 +9719,8 @@ function talkOld17(n){
  }
  const s=run13(),guide=n.k==='guide13',i=s.won+1,who=n.name;
  if(guide&&i===7)return dlg={who,text:'Cả sáu boss đã bị hạ. Lượt mới sau '+roomTime(s.due-Date.now())+'.'};
- if(!guide&&locked13())return say(lockMsg13);
+ if(!guide&&locked13())return dlg={who,text:'Rút lui về Đại hội? Boss tầng này sẽ hồi đầy máu. Các tầng đã thắng vẫn được giữ.',btns:[
+ {t:'Rút lui',fn:()=>{if(lvl.floor13&&locked13())warp('hall',515,'retreat40')}},{t:'Đánh tiếp'}]};
  const done=i===7;
  dlg={who,text:done?'Ta xin hàng! Ta sẽ đưa ngươi trở về Đại hội võ thuật.':(guide?'Ta sẽ đưa con đến ':'Dám xuống tiếp sao? ')+'Tầng '+i+' • '+plans13[i-1][0]+'. '+plans13[i-1][2]+(i===6?'. Hai cha con sẽ bị tách ngay khi xuống.':''),
  btns:[{t:done?'Về Đại hội':(guide?'Đến tầng ':'Xuống tầng ')+i,fn:()=>{if(done)warp('hall',515);else warp('tower13_'+i,100,n.k)}},{t:'Ở lại'}]}
@@ -9226,8 +9737,8 @@ function fight13(e,d,ds){
  const target=Math.max(48,Math.min(380-e.h,P.y+28-e.h*.52));
  e.y+=(target-e.y)*Math.min(1,d*(i===6?.17:.09));
  if(i!==4&&i!==5)return;
- const delay=i===4?8:10;e.heal13=(e.heal13??delay)-ds;
- if(e.heal13<=0){e.heal13+=delay;let a=Math.min(e.mhp-e.hp,Math.round(e.mhp*(i===4?.04:.02)));if(a){e.hp+=a;popup(e.x,e.y-18,'+'+a,'#68ffc8');boom(e.x+30,e.y+40,'#63ffc1',12)}}
+ const delay=10;e.heal13=(e.heal13??delay)-ds;
+ if(e.heal13<=0){e.heal13+=delay;let a=Math.min(e.mhp-e.hp,Math.round(e.mhp*(i===4?.03:.02)));if(a){e.hp+=a;popup(e.x,e.y-18,'+'+a,'#68ffc8');boom(e.x+30,e.y+40,'#63ffc1',12)}}
 }
 function sky13(){
  g.save();const [o,p,r,q]=brush17(),i=lvl.floor13,c=colors13(i-1),t=performance.now()/1000;
@@ -9765,9 +10276,9 @@ const lineup33=['ice33','steel33','time33'];
 LEVELS.push({id:'cup33',cup33:true,L:null,R:null,req:0,width:1960,name:'Võ Đài Liên Vũ Trụ',sky:['#060821','#442777'],platforms:[],spawns:[],
  npcs:[{k:'ref',name:'Trọng tài',x:1330,cond:()=>!tour.on},{k:'ref2',name:'Trọng tài',x:1400,cond:()=>tour.on}]});
 lineup33.forEach((k,i)=>{
- const b=ENEMY[[forms20[3],'tower13_4','tower13_5'][i]],scale=n=>Math.round(n*(i===0?1.5:1));
- ENEMY[k]={n:['Frost','Người máy siêu trâu','Hit'][i],cup33:i+1,w:[60,94,55][i],h:[103,122,111][i],hp:scale(b.hp),dmg:scale(b.dmg),dr:i===1?Math.min(.92,b.dr+.08):b.dr,
- kame:{dmg:scale(b.kame.dmg),cd:[86,133,108][i],charge:[21,35,25][i]},color:['#79eaff','#ffb23c','#54ffe6'][i],pw:0,gold:0,speed:[10,6,11][i]}
+ const b=ENEMY[[forms20[3],'tower13_4','lord29'][i]],scale=n=>Math.round(n*(i===0?1.5:1)),damage=n=>i===2?Math.round(n*1.05):scale(n);
+ ENEMY[k]={n:['Frost','Người máy siêu trâu','Hit'][i],cup33:i+1,w:[60,94,55][i],h:[103,122,111][i],hp:scale(b.hp),dmg:damage(b.dmg),dr:i===1?Math.min(.92,b.dr+.08):b.dr,
+ kame:{dmg:damage(b.kame.dmg),cd:[86,133,b.kame.cd][i],charge:[21,35,b.kame.charge][i]},color:['#79eaff','#ffb23c','#54ffe6'][i],pw:0,gold:0,speed:[10,6,b.speed][i]}
 });
 function beerusNear33(){return lvl.realm===2&&Math.abs(P.x+14-740)<70&&!enemies.some(e=>e.lord&&!e.dead)}
 function back33(){return {t:'Về gặp Beerus',fn:()=>warp(realms29[1],695,'ref33')}}
@@ -9970,12 +10481,101 @@ function hit35(e,t,bob,step,a,c){
  })
 }
 
-init();roomTick();save();setInterval(save,5000);
-addEventListener('pagehide',save);
-document.addEventListener('visibilitychange',()=>{if(document.hidden)save()});
+// NV29 • Lưu một cuộc xâm lăng duy nhất, độc lập với các trận ở Namek.
+const army38=['kiwi','dodoria','zarbon',...squadKeys,'fz4'];
+const earth38=LEVELS.filter(l=>['map1','map2','map3','map4','map5','map6','ice','desert','city','farm','ancient'].includes(l.id)&&l.spawns.some(([t])=>!isBoss(ENEMY[t])));
+const mission38={title:'Sự báo thù của Fide',npc:'uru',gold:3500000,pw:3500000,gems:3500,
+ goals:[{t:'army38',l:'Tướng của Fide',n:8},{t:'gold38',l:'Fide Vàng',n:1}],
+ intro:'Anh có cảm thấy mặt đất rung lên không? Em nhận ra luồng khí của Fide. Hắn đã trở lại cùng đội quân vừa luyện tập xong. Anh giúp em chặn chúng nhé!',
+ remind:'Tìm dấu chấm than đỏ trên bản đồ Trái Đất. Hạ cả tám tướng để Fide Vàng lộ diện, rồi về Làng Uru.',
+ hint:'Gặp Uru ở làng bên trái Đại hội võ thuật.'};
+QUESTS.push(mission38);QN.uru='Uru';
+function near38(){return lvl.id==='uru'&&Math.abs(P.x+14-900)<70}
+function sync38(){
+ const q=P.q,r=P.invasion38;
+ if(q.i!==28||q.st==='new')return;
+ q.c=r.won?[8,1]:[r.step,0];q.st=r.won?'ready':'active'
+}
+function status38(){
+ const r=P.invasion38;
+ return r.map?LEVELS[LV(r.map)].name+' • '+(r.step===8?'Fide Vàng':ENEMY[army38[r.step]].n+' ('+r.step+'/8 đã hạ)'):
+ r.won?'Fide trở lại sau '+roomTime(r.due-Date.now()):'Đang dò chấn động trên Trái Đất…'
+}
+function uru38(){
+ const q=P.q,r=P.invasion38,newQ=q.st==='new',ready=q.st==='ready';
+ const text=newQ?mission38.intro+(r.won?' Em nghe tin anh đã thắng rồi!':''):ready?'Mặt đất đã ngừng rung rồi! Cảm ơn anh. Em gửi anh 3.500.000 vàng, 3.500.000 sức mạnh và 3.500 ngọc.':status38()+'. '+mission38.remind;
+ const btns=[{t:'Đến khu băng giá',fn:()=>warp('ice',210)},{t:'Đóng'}];
+ if(newQ)btns.unshift({t:'Nhận NV29',fn:()=>{
+  if(P.q!==q||!near38()||q.st!=='new')return;
+  setQuest(28,'active');sync38();save();uru38()
+ }});
+ else if(ready)btns.unshift({t:'Trả NV29 • Nhận thưởng',fn:()=>{if(q===P.q)finishQuest()}});
+ else if(r.map)btns.unshift({t:'Xem bản đồ',fn:()=>journal.open('world',r.map)});
+ dlg={who:'Uru • NV29',text,btns}
+}
+function tick38(){
+ if(P.q.i<28||familyMatch)return;
+ const r=P.invasion38,now=Date.now();
+ if(r.map)return;
+ if(!r.due){r.due=now+30000+Math.floor(Math.random()*60001);save();return}
+ if(now<r.due)return;
+ const pool=earth38.filter(l=>!blocked(l,'restore')&&(l.id!==lvl.id||!enemies.some(e=>e.duel)));
+ if(!pool.length)return;
+ r.map=pool[Math.floor(Math.random()*pool.length)].id;r.step=0;r.due=0;
+ if(lvl.id===r.map){
+  const gone=new Set(enemies.filter(e=>e.slot36&&!e.hallBoss));
+  enemies=enemies.filter(e=>!gone.has(e));eprojs=eprojs.filter(p=>!gone.has(p.owner));
+  spawn38()
+ }
+ wbNotify('Fide và đoàn quân đã xuất hiện tại '+LEVELS[LV(r.map)].name+'!');
+ save()
+}
+function spawn38(){
+ const r=P.invasion38;
+ if(lvl.id!==r.map||enemies.some(e=>e.inv38&&!e.dead))return;
+ const i=r.step,b=ENEMY.lord29,m=[.24,.3,.36,.4,.48,.56,.64,.8,1.6][i],scale=n=>Math.round(n*m);
+ const key=army38[i],base=ENEMY[key],final=i===8;
+ const x=lvl.width/2;
+ spawnStory(key,x,{inv38:true,wave38:i,n:final?'Fide Vàng':base.n+' • '+(i+1)+'/8',
+  hp:scale(b.hp),mhp:scale(b.hp),dmg:scale(b.dmg),dr:b.dr,
+  kame:{...base.kame,dmg:scale(b.kame.dmg)},speed:final?12:Math.max(6,base.speed),
+  color:final?'#ffd33e':base.color,used19:false,stuns:0,hitId:atkId,pw:0,gold:0})
+}
+function defeat38(e){
+ const r=P.invasion38;
+ if(lvl.id!==r.map||r.step!==e.wave38||army38[r.step]!==e.type)return;
+ if(e.type==='guldo'&&e.stuns)P.freezeT=0;
+ e.dead=true;P.kills++;enemies=enemies.filter(v=>v!==e);eprojs=eprojs.filter(p=>p.owner!==e);
+ boom(e.x+e.w/2,e.y+40,e.color,35);
+ if(r.step<8){
+  r.step++;spawn38();say(r.step===8?'Đã hạ cả 8 tướng! Fide Vàng xuất trận!':status38())
+ }else{
+  Object.assign(r,{map:'',step:0,won:true,due:Date.now()+1800000});
+  lvl.spawns.forEach(([t,x],i)=>{if(!ENEMY[t].hallBoss)enemies.push(spawnSlot36(lvl,t,x,i))});
+  wbNotify('Fide Vàng đã bị hạ • Quái trở lại • Tái xuất sau 30 phút');
+  if(P.q.i===28)say('Về Làng Uru nhận thưởng NV29!')
+ }
+ sync38();save()
+}
+
+
+document.addEventListener('visibilitychange',()=>{
+ if(!disk42.active)return;
+ last=performance.now();clock43();if(document.hidden)save()
+});
 document.getElementById('saveNowBtn').addEventListener('click',()=>{const ok=save(),st=document.getElementById('browserSaveStatus');if(st)st.textContent=ok?'Đã lưu trên máy này':'Lỗi lưu';});
+document.getElementById('boost39').onclick=function(){
+ if(familyMatch||restoringSave)return alert('Hãy kết thúc đấu tập hoặc chờ khôi phục xong.');
+ if(P.buff500v39)return alert('Bố đã nhận 500 triệu SM trên bản lưu này.');
+ const old=P.power,next=old+500000000;
+ if(!Number.isFinite(old)||next>Number.MAX_SAFE_INTEGER)return alert('Sức mạnh ngoài giới hạn.');
+ if(!confirm('Cộng một lần cho bố từ '+old.toLocaleString('vi-VN')+' lên '+next.toLocaleString('vi-VN')+' SM? Nếu sai nhân vật, hãy hủy và khôi phục bản lưu trước.'))return;
+ P.power=next;P.buff500v39=true;
+ if(!save()){P.power=old;P.buff500v39=false;return alert('Không lưu được. Chưa cộng SM.')}
+ alert('Đã lưu! Bố có '+next.toLocaleString('vi-VN')+' SM.');
+};
 document.getElementById('backupBtn').addEventListener('click',exportBrowserSave);
 document.getElementById('restoreBtn').addEventListener('click',()=>document.getElementById('saveFile').click());
 document.getElementById('saveFile').addEventListener('change',e=>{const f=e.target.files&&e.target.files[0];if(f)importBrowserSave(f);e.target.value=''});
-say('Chú Bé Rồng - Bắt đầu!');requestAnimationFrame(loop);
+start42();
 </script></body></html>
